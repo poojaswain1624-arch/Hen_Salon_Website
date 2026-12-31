@@ -241,8 +241,8 @@ function LivingRoomScrollPlane({
     const idxA = Math.min(maxFrame, Math.floor(smoothFrameRef.current));
     const idxB = Math.min(maxFrame, idxA + 1);
     const rawFract = smoothFrameRef.current - idxA;
-    // Gentle dwell plateau around each frame so text and photo align cleanly while transitions stay slow-motion
-    const mixVal = THREE.MathUtils.smoothstep(rawFract, 0.12, 0.88);
+    // Dwell cleanly on each frame (first/last 34%) so photos stay sharp and avoid long ghostly double-exposure
+    const mixVal = THREE.MathUtils.smoothstep(rawFract, 0.34, 0.66);
 
     const texA = texturesRef.current[idxA] ?? texturesRef.current[0];
     const texB = texturesRef.current[idxB] ?? texA;

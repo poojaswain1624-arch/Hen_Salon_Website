@@ -221,10 +221,10 @@ export function ConnectedExperience() {
       className="relative bg-ivory text-plum"
       style={{ height: `${totalServices * 95}vh` }}
     >
-      {/* Full-Bleed Sticky Frame */}
-      <div className="sticky top-16 flex h-[calc(100svh-8rem)] min-h-[520px] w-full items-end overflow-hidden bg-ivory md:h-[calc(100svh-4rem)] md:items-center lg:min-h-[620px]">
-        {/* Full-Bleed 2.5D Salon Background (Mobile + Desktop) */}
-        <div className="absolute inset-0 h-full w-full overflow-hidden bg-ivory">
+      {/* Full-Bleed Desktop / Uncovered Top-Visual Mobile Sticky Frame */}
+      <div className="sticky top-16 flex h-[calc(100dvh-8rem)] min-h-[480px] w-full flex-col overflow-hidden bg-ivory md:h-[calc(100dvh-4rem)] lg:block lg:min-h-[620px]">
+        {/* Full-Bleed 2.5D Salon Background (Desktop) / Uncovered Top Visual (Mobile & Tablet) */}
+        <div className="relative min-h-[200px] w-full flex-1 overflow-hidden bg-ivory lg:absolute lg:inset-0 lg:h-full lg:flex-none">
           <div aria-hidden={canRenderWebGL} className="absolute inset-0">
             <Image
               src={activeStep.image}
@@ -232,7 +232,7 @@ export function ConnectedExperience() {
               fill
               priority
               sizes="100vw"
-              className="scale-[1.04] object-cover object-[76%_20%] lg:scale-[1.03] lg:object-center"
+              className="scale-[1.04] object-cover object-[76%_24%] lg:scale-[1.03] lg:object-center"
             />
           </div>
 
@@ -256,14 +256,14 @@ export function ConnectedExperience() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(42,21,32,0.08)_100%)]"
+            className="pointer-events-none absolute inset-0 z-20 hidden bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(42,21,32,0.08)_100%)] lg:block"
           />
         </div>
 
-        {/* Right-Edge Vertical Story Stage Navigation Dots (Desktop & Tablet) */}
+        {/* Right-Edge Vertical Story Stage Navigation Dots (Desktop) */}
         <nav
           aria-label="Scroll story stages"
-          className="pointer-events-auto absolute top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-3.5 md:flex lg:right-6"
+          className="pointer-events-auto absolute top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-3.5 lg:flex lg:right-6"
         >
           {heroTransformationJourneys.map((svc, idx) => {
             const isActive = idx === serviceIndex;
@@ -298,14 +298,14 @@ export function ConnectedExperience() {
           })}
         </nav>
 
-        {/* Left Editorial Foreground — Full-width frosted card on Mobile, clean open negative-space column on Desktop */}
-        <div className="pointer-events-none relative z-30 mx-auto w-full max-w-7xl px-3.5 pb-3 sm:px-6 md:pb-0 lg:px-8">
-          <div className="pointer-events-auto w-full rounded-[22px] border border-gold/40 bg-ivory/90 p-3.5 shadow-[0_18px_40px_-14px_rgba(42,21,32,0.22)] backdrop-blur-md sm:p-4 md:max-w-xl md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none lg:max-w-[46%]">
+        {/* Left Editorial Foreground — Below photo on Mobile/Tablet (never covers image), open negative-space column on Desktop */}
+        <div className="pointer-events-none relative z-30 mx-auto w-full max-w-7xl shrink-0 bg-ivory px-4 pt-3 pb-3 sm:px-6 md:pt-5 md:pb-6 lg:flex lg:h-full lg:flex-col lg:justify-center lg:bg-transparent lg:px-8 lg:py-8">
+          <div className="pointer-events-auto w-full md:max-w-xl lg:max-w-[46%]">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7D4450] sm:text-xs sm:tracking-[0.22em]">
               {activeService.categoryLabel}
             </p>
 
-            <h1 className="mt-1 font-display text-[1.45rem] font-medium leading-[1.08] tracking-tight text-plum sm:mt-3 sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="mt-1 font-display text-[1.45rem] font-medium leading-[1.08] tracking-tight text-plum sm:mt-3 sm:text-4xl lg:text-[3.35rem]">
               <span className="block">{activeService.headlineLead}</span>
               <span
                 className={`inline-block font-display italic text-[#8A4A3A] transition-[opacity,filter,transform] duration-400 ease-in-out ${
@@ -385,8 +385,8 @@ export function ConnectedExperience() {
           </div>
         </div>
 
-        {/* Bottom-Left Subtle Caption (matches editorial bottom caption) */}
-        <p className="pointer-events-none absolute bottom-3 left-4 z-30 hidden rounded-full bg-ivory/80 px-2.5 py-0.5 text-[11px] font-medium text-plum/70 sm:left-6 md:block md:bg-transparent md:px-0 lg:left-8">
+        {/* Bottom-Left Subtle Caption (Desktop) */}
+        <p className="pointer-events-none absolute bottom-3 left-8 z-30 hidden text-[11px] font-medium text-plum/70 lg:block">
           0{serviceIndex + 1} / 0{totalServices} · {activeService.serviceName} ·{" "}
           {activeStep.title}
         </p>
