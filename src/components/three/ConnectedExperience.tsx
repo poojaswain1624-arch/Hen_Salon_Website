@@ -186,9 +186,9 @@ export function ConnectedExperience() {
       style={{ height: `${totalServices * 105}vh` }}
     >
       {/* Sticky Full-Viewport Frame During Slow-Motion Scrolling */}
-      <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col overflow-hidden bg-ivory lg:block lg:min-h-[600px]">
+      <div className="sticky top-16 flex h-[calc(100svh-8rem)] min-h-[480px] w-full flex-col overflow-hidden bg-ivory md:h-[calc(100svh-4rem)] lg:block lg:min-h-[600px]">
         {/* Full-Bleed Sunlit Salon Room */}
-        <div className="relative h-[45svh] min-h-[250px] max-h-[385px] w-full shrink-0 overflow-hidden bg-ivory lg:absolute lg:inset-0 lg:h-full lg:max-h-none">
+        <div className="relative min-h-[180px] w-full flex-1 overflow-hidden bg-ivory lg:absolute lg:inset-0 lg:h-full lg:flex-none">
           <div aria-hidden={canRenderWebGL} className="absolute inset-0">
             <Image
               src={activeStep.image}
@@ -221,7 +221,7 @@ export function ConnectedExperience() {
         </div>
 
         {/* Left Editorial Copy */}
-        <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-2 pb-16 sm:px-6 lg:h-full lg:justify-center lg:px-8 lg:py-8">
+        <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl shrink-0 flex-col justify-start px-4 pt-3.5 pb-4 sm:px-6 md:pb-8 lg:h-full lg:justify-center lg:px-8 lg:py-8">
           <div className="pointer-events-auto w-full max-w-xl lg:max-w-[42%]">
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/60 bg-white/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-plum shadow-sm backdrop-blur-sm sm:px-3.5">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-plum" aria-hidden="true" />

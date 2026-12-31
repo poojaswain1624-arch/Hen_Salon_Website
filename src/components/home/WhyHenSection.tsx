@@ -77,10 +77,10 @@ export function WhyHenSection() {
       ref={sectionRef}
       id="why-hen"
       aria-labelledby="why-hen-heading"
-      className="relative bg-blush py-12 text-plum sm:py-16"
+      className="relative bg-blush py-10 text-plum sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-start gap-7 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Editorial Column */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-plum/70">
