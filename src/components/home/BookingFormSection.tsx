@@ -7,7 +7,7 @@ export function BookingFormSection() {
     <section
       id="booking"
       aria-labelledby="home-booking-heading"
-      className="bg-blush py-16 text-plum sm:py-24"
+      className="bg-blush py-10 text-plum sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">

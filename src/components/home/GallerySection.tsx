@@ -120,7 +120,7 @@ export function GallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="overflow-x-clip bg-plum py-16 text-ivory sm:py-24"
+      className="overflow-x-clip bg-plum py-12 text-ivory sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

@@ -258,7 +258,7 @@ export function BranchesSection() {
     <section
       id="branches"
       aria-labelledby="branches-heading"
-      className="bg-ivory py-16 text-plum sm:py-24"
+      className="bg-ivory py-10 text-plum sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">

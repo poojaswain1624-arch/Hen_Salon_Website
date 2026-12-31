@@ -149,7 +149,7 @@ export function PackagesAndPricesSection() {
     <section
       id="packages-and-prices"
       aria-labelledby="packages-heading"
-      className="relative overflow-hidden bg-ivory py-16 text-plum sm:py-24"
+      className="relative overflow-hidden bg-ivory py-12 text-plum sm:py-16"
     >
       {/* Subtle decorative blush glows */}
       <div
