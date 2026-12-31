@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEN Salon Bangalore — The Living Colour Fan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ivory: #f9f1ea;
+      --ivory-soft: #fcf7f2;
+      --blush: #f2d6d3;
+      --gold-bright: #f4e4c4;
+      --gold: #e3c08d;
+      --gold-deep: #a98248;
+      --plum: #2a1520;
+      --plum-soft: #4e2d3e;
+      --plum-muted: #6c4a5b;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ivory);
+      color: var(--plum);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .fan-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column-reverse;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--ivory-soft) 0%, var(--ivory) 55%, #f2e2d7 100%);
+    }
+
+    /* Soft circular background wave layer that melts into active blade accent colour */
+    .bg-wave-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-base-wash {
+      position: absolute;
+      inset: 0;
+      opacity: 0.55;
+      transition: opacity 700ms ease;
+    }
+
+    .bg-wave-circle {
+      position: absolute;
+      width: 240vmax;
+      height: 240vmax;
+      border-radius: 50%;
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .bg-wave-circle.is-expanding {
+      transition: transform 1150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 900ms ease;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.65;
+    }
+
+    /* TEXT COLUMN — Mobile below (~42%), Desktop left (~38%) */
+    .hero-copy {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      padding: 1rem 1.2rem 1.35rem;
+      background: linear-gradient(180deg, rgba(249, 241, 234, 0.85) 0%, rgba(249, 241, 234, 0.98) 26%);
+    }
+
+    .hero-copy-inner {
+      max-width: 31rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--plum);
+    }
+
+    .brand-line {
+      width: 28px;
+      height: 1px;
+      background: var(--gold-deep);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      line-height: 1.45;
+    }
+
+    .headline {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 6.6vw, 4.15rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      color: var(--plum);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.15rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.68rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--plum);
+      color: var(--ivory);
+      border: 1px solid var(--plum);
+      box-shadow: 0 12px 26px rgba(42, 21, 32, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--plum-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 250, 246, 0.8);
+      color: var(--plum);
+      border: 1px solid rgba(169, 130, 72, 0.6);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--plum);
+      background-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible,
+    .ctrl-btn:focus-visible,
+    .blade-btn:focus-visible {
+      outline: 2px solid var(--plum);
+      outline-offset: 3px;
+    }
+
+    /* LIVING COLOUR FAN STAGE — Mobile top (~58%), Desktop right (~62%) */
+    .fan-stage-wrap {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      height: 58svh;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .fan-perspective {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 1600px;
+      perspective-origin: 50% 62%;
+      pointer-events: none;
+    }
+
+    /* Anchor all 7 blades at a single bottom-center pivot */
+    .fan-pivot-origin {
+      position: absolute;
+      left: 50%;
+      bottom: 4.4rem;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    /* Physical Champagne-Gold Swatch Pivot Pin */
+    .gold-pivot-pin {
+      position: absolute;
+      left: 50%;
+      bottom: 4.4rem;
+      width: 28px;
+      height: 28px;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      z-index: 40;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 32%, #fff7e6 0%, var(--gold) 45%, var(--gold-deep) 100%);
+      box-shadow:
+        0 4px 12px rgba(42, 21, 32, 0.28),
+        0 0 0 3px rgba(255, 250, 242, 0.85),
+        0 0 0 5px rgba(227, 192, 141, 0.55);
+    }
+
+    /* Individual Swatch Blade */
+    .blade-btn {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: var(--blade-w, 175px);
+      height: var(--blade-h, 290px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: 50% calc(100% - 14px);
+      transform-style: preserve-3d;
+      transform:
+        translate(-50%, 0)
+        translate3d(var(--tx, 0px), var(--ty, 0px), var(--tz, 0px))
+        rotateZ(calc(var(--rz, 0deg) + var(--sway, 0deg)))
+        rotateY(var(--ry, 0deg))
+        scale(var(--sc, 1));
+      opacity: var(--op, 1);
+      transition:
+        transform 860ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 520ms ease;
+      will-change: transform, opacity;
+    }
+
+    .blade-btn.is-dragging {
+      transition: none;
+    }
+
+    .blade-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      border-radius: 999px 999px 32px 32px;
+      background: linear-gradient(
+        155deg,
+        var(--blade-accent, #f2d6d3) 0%,
+        var(--gold) 45%,
+        var(--gold-deep) 100%
+      );
+      box-shadow:
+        0 20px 38px rgba(42, 21, 32, 0.18),
+        0 0 0 1px rgba(255, 250, 246, 0.72) inset;
+    }
+
+    /* Soft swatch accent stripe along the blade's right edge */
+    .blade-edge-accent {
+      position: absolute;
+      top: 14%;
+      right: -2px;
+      bottom: 12%;
+      width: 5px;
+      border-radius: 999px;
+      background: var(--blade-accent, #e3c08d);
+      box-shadow: 0 0 12px var(--blade-accent, rgba(227, 192, 141, 0.6));
+      pointer-events: none;
+    }
+
+    .blade-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 999px 999px 27px 27px;
+      background: var(--ivory-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blade-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .blade-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem 1rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85), rgba(249, 241, 234, 0.6)),
+        linear-gradient(180deg, var(--blade-accent, #f2d6d3) 0%, #f7ece4 100%);
+    }
+
+    .blade-num {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--plum);
+      opacity: 0.72;
+      line-height: 1;
+    }
+
+    .blade-title {
+      margin-top: 0.5rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      color: var(--plum);
+      line-height: 1.12;
+    }
+
+    .blade-tag {
+      margin-top: 0.5rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(42, 21, 32, 0.35);
+      background: rgba(255, 252, 248, 0.72);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+    }
+
+    .blade-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 1.4rem;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 0.26rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(42, 21, 32, 0.84);
+      color: var(--ivory);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: var(--cap-op, 0);
+      transition: opacity 320ms ease;
+      pointer-events: none;
+    }
+
+    /* Controls Pill */
+    .fan-controls {
+      position: absolute;
+      bottom: 0.65rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(252, 247, 242, 0.9);
+      border: 1px solid rgba(227, 192, 141, 0.6);
+      box-shadow: 0 8px 20px rgba(42, 21, 32, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(42, 21, 32, 0.15);
+      background: #ffffff;
+      color: var(--plum);
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--blush);
+      border-color: var(--plum);
+    }
+
+    .stage-counter {
+      min-width: 56px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--plum);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* DESKTOP (>= 960px): Text left, Living Colour Fan right */
+    @media (min-width: 960px) {
+      .fan-hero {
+        flex-direction: row;
+        height: 100svh;
+      }
+
+      .bg-wave-circle {
+        left: 68%;
+        top: 52%;
+      }
+
+      .hero-copy {
+        flex: 0 0 38%;
+        width: 38%;
+        height: 100%;
+        padding: 3rem 2.5rem 3rem clamp(2.5rem, 5vw, 5.25rem);
+        background: linear-gradient(
+          90deg,
+          rgba(249, 241, 234, 0.94) 0%,
+          rgba(249, 241, 234, 0.85) 82%,
+          rgba(249, 241, 234, 0) 100%
+        );
+      }
+
+      .hero-copy-inner {
+        margin: 0;
+      }
+
+      .eyebrow {
+        font-size: 0.78rem;
+      }
+
+      .cta-row {
+        margin-top: 1.85rem;
+      }
+
+      .fan-stage-wrap {
+        flex: 1 1 62%;
+        width: 62%;
+        height: 100svh;
+      }
+
+      .fan-pivot-origin,
+      .gold-pivot-pin {
+        bottom: 5.5rem;
+      }
+
+      .fan-controls {
+        bottom: 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blade-btn,
+      .bg-wave-circle,
+      .bg-base-wash,
+      .btn,
+      .blade-caption {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section
+      class="fan-hero"
+      aria-label="HEN Salon — The Living Colour Fan Hero"
+    >
+      <!-- Circular Accent Wave Background -->
+      <div class="bg-wave-layer" aria-hidden="true">
+        <div id="bg-base-wash" class="bg-base-wash"></div>
+        <div id="bg-wave-circle" class="bg-wave-circle"></div>
+      </div>
+
+      <!-- Left Column (Desktop) / Bottom Block (Mobile) -->
+      <div class="hero-copy">
+        <div class="hero-copy-inner">
+          <div class="brand-row">
+            <span>HEN</span>
+            <span class="brand-line" aria-hidden="true"></span>
+          </div>
+
+          <p class="eyebrow">Hair &bull; Eyes &bull; Nails &bull; Korean Colour Analysis</p>
+          <h1 class="headline">Naturally Enhanced. Professionally Perfected.</h1>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://hensalon.in/book-appointment/"
+            >
+              Book Appointment
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://hensalon.in/service/"
+            >
+              View Services
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stage (Desktop) / Top Stage (Mobile) -->
+      <div
+        id="fan-stage"
+        class="fan-stage-wrap"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Seven HEN Salon colour fan photo blades"
+        tabindex="0"
+      >
+        <div class="fan-perspective">
+          <div id="fan-pivot" class="fan-pivot-origin"></div>
+        </div>
+
+        <div class="gold-pivot-pin" aria-hidden="true"></div>
+
+        <div class="fan-controls" aria-label="Living Colour Fan controls">
+          <button
+            id="prev-btn"
+            type="button"
+            class="ctrl-btn"
+            aria-label="Previous photo blade"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <span id="stage-counter" class="stage-counter">01 / 07</span>
+
+          <button
+            id="next-btn"
+            type="button"
+            class="ctrl-btn"
+            aria-label="Next photo blade"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button
+            id="pause-btn"
+            type="button"
+            class="ctrl-btn"
+            aria-pressed="false"
+            aria-label="Pause Living Colour Fan"
+          >
+            <svg id="pause-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg id="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+        </div>
+
+        <p id="live-status" class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      /**
+       * ADD YOUR 7 PHOTOS HERE:
+       * Set `photo` to your image URL/path. Leave `photo: ""` to show labelled placeholders.
+       * `crop` keeps faces, hands, and nails fully visible.
+       */
+      const BLADES = [
+        {
+          id: "01",
+          title: "Remy Hair Extensions",
+          placeholderLabel: "Photo 01 · Hair Extensions",
+          alt: "HEN Salon Remy human hair extensions",
+          accent: "#F4D5CF",
+          photo: "",
+          crop: "center 20%"
+        },
+        {
+          id: "02",
+          title: "Eyelash Extensions",
+          placeholderLabel: "Photo 02 · Eyelashes",
+          alt: "HEN Salon Classic and Volume eyelash extensions",
+          accent: "#E7D5DF",
+          photo: "",
+          crop: "center 25%"
+        },
+        {
+          id: "03",
+          title: "Gel Nails & Nail Art",
+          placeholderLabel: "Photo 03 · Nails & Hands",
+          alt: "HEN Salon gel nail extensions and nail art",
+          accent: "#EAD8C0",
+          photo: "",
+          crop: "center 50%"
+        },
+        {
+          id: "04",
+          title: "Korean Colour Analysis",
+          placeholderLabel: "Photo 04 · Colour Analysis",
+          alt: "HEN Salon Korean colour analysis draping",
+          accent: "#F5D9C1",
+          photo: "",
+          crop: "center 22%"
+        },
+        {
+          id: "05",
+          title: "Hair Colour & Nanoplasty",
+          placeholderLabel: "Photo 05 · Hair Treatments",
+          alt: "HEN Salon hair colour, Nanoplasty and keratin",
+          accent: "#E5D3CA",
+          photo: "",
+          crop: "center 20%"
+        },
+        {
+          id: "06",
+          title: "Permanent Makeup",
+          placeholderLabel: "Photo 06 · Permanent Makeup",
+          alt: "HEN Salon brow and lip permanent makeup",
+          accent: "#EED0D6",
+          photo: "",
+          crop: "center 24%"
+        },
+        {
+          id: "07",
+          title: "Korean Glass Skin",
+          placeholderLabel: "Photo 07 · Facials & Glow",
+          alt: "HEN Salon Korean glass skin and facial care",
+          accent: "#E4DCD3",
+          photo: "",
+          crop: "center 22%"
+        }
+      ];
+
+      const AUTO_INTERVAL_MS = 5000;
+      const INTERACTION_HOLD_MS = 8000;
+
+      const stage = document.getElementById("fan-stage");
+      const pivot = document.getElementById("fan-pivot");
+      const bgBaseWash = document.getElementById("bg-base-wash");
+      const bgWaveCircle = document.getElementById("bg-wave-circle");
+      const counterEl = document.getElementById("stage-counter");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const pauseBtn = document.getElementById("pause-btn");
+      const pauseIcon = document.getElementById("pause-icon");
+      const playIcon = document.getElementById("play-icon");
+      const liveStatus = document.getElementById("live-status");
+
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let prefersReduced = reducedMotionQuery.matches;
+
+      let activeIndex = 0;
+      let isOpened = prefersReduced;
+      let userPaused = false;
+      let holdUntil = 0;
+
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+
+      const bladeEls = [];
+
+      // Create the 7 rounded swatch blades anchored to the bottom gold pivot
+      BLADES.forEach((item, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "blade-btn";
+        btn.setAttribute("aria-label", `Blade ${item.id}: ${item.title}`);
+        btn.style.setProperty("--blade-accent", item.accent);
+
+        const shell = document.createElement("div");
+        shell.className = "blade-shell";
+
+        const accentStripe = document.createElement("span");
+        accentStripe.className = "blade-edge-accent";
+        accentStripe.setAttribute("aria-hidden", "true");
+
+        const face = document.createElement("div");
+        face.className = "blade-face";
+
+        if (item.photo) {
+          const img = document.createElement("img");
+          img.className = "blade-photo";
+          img.src = item.photo;
+          img.alt = item.alt;
+          img.style.objectPosition = item.crop || "center 20%";
+          img.loading = index === 0 ? "eager" : "lazy";
+          img.decoding = "async";
+          face.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "blade-placeholder";
+          ph.innerHTML =
+            '<span class="blade-num">' + item.id + "</span>" +
+            '<span class="blade-title">' + item.title + "</span>" +
+            '<span class="blade-tag">' + item.placeholderLabel + "</span>";
+          face.appendChild(ph);
+        }
+
+        const caption = document.createElement("span");
+        caption.className = "blade-caption";
+        caption.textContent = item.title;
+        face.appendChild(caption);
+
+        shell.appendChild(face);
+        shell.appendChild(accentStripe);
+        btn.appendChild(shell);
+
+        btn.addEventListener("click", () => {
+          if (Math.abs(dragDeltaX) > 10) return;
+          holdAutoPlay();
+          selectBlade(index);
+        });
+
+        pivot.appendChild(btn);
+        bladeEls.push(btn);
+      });
+
+      function wrapOffset(index, center, total) {
+        let diff = index - center;
+        const half = total / 2;
+        if (diff > half) diff -= total;
+        if (diff < -half) diff += total;
+        return diff;
+      }
+
+      function computeBladeSizes() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isDesktop = vw >= 960;
+
+        // Active blade enlarges to ~75% of screen height on desktop, proportional on mobile
+        const bladeH = isDesktop
+          ? Math.round(Math.min(Math.max(vh * 0.74, 410), 690))
+          : Math.round(Math.min(Math.max(vh * 0.41, 240), 340));
+        const bladeW = Math.round(bladeH * 0.56);
+
+        stage.style.setProperty("--blade-h", bladeH + "px");
+        stage.style.setProperty("--blade-w", bladeW + "px");
+        return { isDesktop, bladeW, bladeH };
+      }
+
+      function triggerCircularWave(accentColor) {
+        bgBaseWash.style.background = `radial-gradient(circle at 68% 52%, ${accentColor} 0%, rgba(249, 241, 234, 0) 72%)`;
+        if (prefersReduced) {
+          return;
+        }
+        bgWaveCircle.classList.remove("is-expanding");
+        bgWaveCircle.style.background = `radial-gradient(circle, ${accentColor} 0%, rgba(249, 241, 234, 0) 68%)`;
+        // Force reflow so circular wave expands smoothly from center on each switch
+        void bgWaveCircle.offsetWidth;
+        bgWaveCircle.classList.add("is-expanding");
+      }
+
+      function renderFan(dragRatio) {
+        const { isDesktop } = computeBladeSizes();
+        const total = BLADES.length;
+        const shift = dragRatio || 0;
+
+        bladeEls.forEach((btn, i) => {
+          if (!isOpened) {
+            // Closed stack rotated slightly in before fanning open blade-by-blade
+            btn.style.zIndex = String(10 + (total - i));
+            btn.style.setProperty("--tx", "0px");
+            btn.style.setProperty("--ty", "18px");
+            btn.style.setProperty("--tz", (-i * 8) + "px");
+            btn.style.setProperty("--rz", "-18deg");
+            btn.style.setProperty("--ry", "-28deg");
+            btn.style.setProperty("--sc", "0.78");
+            btn.style.setProperty("--op", i === 0 ? "1" : "0.65");
+            btn.style.setProperty("--cap-op", "0");
+            btn.style.transitionDelay = (i * 55) + "ms";
+            return;
+          }
+
+          btn.style.transitionDelay = "0ms";
+          const offset = wrapOffset(i, activeIndex, total) + shift;
+          const abs = Math.abs(offset);
+          const isCenter = abs < 0.35;
+
+          // Fewer blades visible at once on mobile (center + 1 on each side)
+          const maxVisible = isDesktop ? 3.2 : 1.45;
+          const visible = abs <= maxVisible;
+
+          // Fan angles radiating from the single bottom gold pivot
+          const fanStepDeg = isDesktop ? 13.5 : 15;
+          const rz = isCenter ? 0 : offset * fanStepDeg;
+          // Active blade slides out and flips gently forward to face visitor
+          const ry = isCenter ? 0 : -offset * (isDesktop ? 9 : 11);
+          const tx = isCenter ? 0 : offset * (isDesktop ? 24 : 18);
+          const ty = isCenter ? (isDesktop ? -18 : -10) : abs * 8;
+          const tz = isCenter ? 150 : -abs * (isDesktop ? 55 : 48);
+          const sc = isCenter ? 1 : Math.max(0.72, 0.88 - abs * 0.06);
+          const op = !visible ? 0 : isCenter ? 1 : Math.max(0.45, 0.92 - abs * 0.16);
+
+          btn.style.zIndex = String(35 - Math.round(abs * 5));
+          btn.style.setProperty("--tx", tx.toFixed(1) + "px");
+          btn.style.setProperty("--ty", ty.toFixed(1) + "px");
+          btn.style.setProperty("--tz", tz.toFixed(1) + "px");
+          btn.style.setProperty("--rz", rz.toFixed(2) + "deg");
+          btn.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          btn.style.setProperty("--sc", sc.toFixed(3));
+          btn.style.setProperty("--op", op.toFixed(3));
+          btn.style.setProperty("--cap-op", isCenter ? "1" : "0");
+          btn.setAttribute("aria-current", isCenter ? "true" : "false");
+        });
+
+        const active = BLADES[activeIndex];
+        counterEl.textContent = `${active.id} / 0${total}`;
+        liveStatus.textContent = `Blade ${active.id} of 0${total}: ${active.title}`;
+      }
+
+      function selectBlade(index) {
+        const total = BLADES.length;
+        activeIndex = ((index % total) + total) % total;
+        renderFan(0);
+        triggerCircularWave(BLADES[activeIndex].accent);
+      }
+
+      function holdAutoPlay() {
+        holdUntil = Date.now() + INTERACTION_HOLD_MS;
+      }
+
+      function updatePauseUI() {
+        const paused = userPaused || prefersReduced;
+        pauseBtn.setAttribute("aria-pressed", String(userPaused));
+        pauseBtn.setAttribute(
+          "aria-label",
+          userPaused ? "Resume Living Colour Fan" : "Pause Living Colour Fan"
+        );
+        pauseIcon.style.display = paused ? "none" : "block";
+        playIcon.style.display = paused ? "block" : "none";
+      }
+
+      prevBtn.addEventListener("click", () => {
+        holdAutoPlay();
+        selectBlade(activeIndex - 1);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        holdAutoPlay();
+        selectBlade(activeIndex + 1);
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        updatePauseUI();
+      });
+
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          holdAutoPlay();
+          selectBlade(activeIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          holdAutoPlay();
+          selectBlade(activeIndex + 1);
+        }
+      });
+
+      // Drag to spin the fan without blocking vertical page scrolling
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".fan-controls")) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        holdAutoPlay();
+        bladeEls.forEach((b) => b.classList.add("is-dragging"));
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        dragDeltaX = e.clientX - dragStartX;
+        renderFan(Math.max(-1.2, Math.min(1.2, dragDeltaX / 190)));
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        bladeEls.forEach((b) => b.classList.remove("is-dragging"));
+        if (dragDeltaX < -40) {
+          selectBlade(activeIndex + 1);
+        } else if (dragDeltaX > 40) {
+          selectBlade(activeIndex - 1);
+        } else {
+          renderFan(0);
+        }
+        window.setTimeout(() => {
+          dragDeltaX = 0;
+        }, 60);
+      }
+
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      // Every 5 seconds, turn the fan to the next blade
+      window.setInterval(() => {
+        if (!isOpened || prefersReduced || userPaused || isDragging) return;
+        if (Date.now() < holdUntil) return;
+        selectBlade(activeIndex + 1);
+      }, AUTO_INTERVAL_MS);
+
+      // At rest, blades breathe with independent gentle silk sways
+      let rafId = 0;
+      function breathe(now) {
+        if (!prefersReduced && isOpened && !isDragging) {
+          const t = now * 0.001;
+          bladeEls.forEach((btn, i) => {
+            const sway = Math.sin(t * (0.75 + i * 0.09) + i * 1.4) * 1.15;
+            btn.style.setProperty("--sway", sway.toFixed(3) + "deg");
+          });
+        }
+        rafId = window.requestAnimationFrame(breathe);
+      }
+
+      reducedMotionQuery.addEventListener("change", (e) => {
+        prefersReduced = e.matches;
+        if (prefersReduced) {
+          isOpened = true;
+          bladeEls.forEach((b) => b.style.setProperty("--sway", "0deg"));
+        }
+        updatePauseUI();
+        renderFan(0);
+      });
+
+      window.addEventListener("resize", () => renderFan(0), { passive: true });
+
+      // Opening sequence: closed stack -> fans open blade-by-blade
+      updatePauseUI();
+      renderFan(0);
+      triggerCircularWave(BLADES[0].accent);
+
+      if (!prefersReduced) {
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            isOpened = true;
+            bladeEls.forEach((btn, i) => {
+              btn.style.transitionDelay = (i * 75) + "ms";
+            });
+            renderFan(0);
+          }, 160);
+        });
+      }
+
+      rafId = window.requestAnimationFrame(breathe);
+      window.addEventListener("beforeunload", () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    })();
+  </script>
+</body>
+</html>

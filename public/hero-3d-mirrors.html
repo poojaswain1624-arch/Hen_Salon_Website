@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEN Salon Bangalore — Naturally Enhanced. Professionally Perfected.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ivory: #faf3ec;
+      --ivory-warm: #f3e6da;
+      --blush-glow: rgba(239, 204, 200, 0.58);
+      --gold-light: #efe0bf;
+      --gold: #d4b075;
+      --gold-deep: #a98349;
+      --espresso: #331f1a;
+      --espresso-soft: #5f453d;
+      --glass-tint: rgba(255, 250, 246, 0.42);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ivory);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-screen hero section (only the hero) */
+    .hen-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column-reverse;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 38%, var(--blush-glow) 0%, rgba(250, 243, 236, 0) 56%),
+        radial-gradient(circle at 22% 18%, rgba(227, 192, 141, 0.18) 0%, transparent 48%),
+        linear-gradient(180deg, #fcf7f2 0%, var(--ivory) 65%, #f1e3d6 100%);
+    }
+
+    /* Soft salon room architectural halo behind the mirrors */
+    .salon-room-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 52% at 68% 42%, rgba(255, 246, 242, 0.9), transparent 70%),
+        radial-gradient(ellipse 65% 24% at 68% 88%, rgba(212, 176, 117, 0.18), transparent 72%);
+      z-index: 0;
+    }
+
+    /* TEXT COLUMN — Mobile bottom (~40%), Desktop left (38%) */
+    .hero-copy {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      padding: 1rem 1.15rem 1.2rem;
+      background: linear-gradient(180deg, rgba(250, 243, 236, 0.94) 0%, #faf3ec 100%);
+      border-top: 1px solid rgba(212, 176, 117, 0.25);
+    }
+
+    .hero-copy-inner {
+      max-width: 31rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.4rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--espresso);
+    }
+
+    .brand-rule {
+      width: 28px;
+      height: 1px;
+      background: var(--gold-deep);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      line-height: 1.4;
+    }
+
+    .headline {
+      margin: 0.4rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 6.4vw, 3.65rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--espresso);
+    }
+
+    .subline {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--espresso-soft);
+      max-width: 26rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.62rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      cursor: pointer;
+    }
+
+    .btn:focus-visible,
+    .ctrl-btn:focus-visible,
+    .dot-btn:focus-visible,
+    .mirror-card:focus-visible {
+      outline: 2px solid var(--espresso);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background-color: var(--espresso);
+      color: var(--ivory);
+      border: 1px solid var(--espresso);
+      box-shadow: 0 10px 24px rgba(51, 31, 26, 0.16);
+    }
+
+    .btn-primary:hover {
+      background-color: #482d26;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 252, 248, 0.75);
+      color: var(--espresso);
+      border: 1px solid rgba(169, 131, 73, 0.55);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--espresso);
+      background-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* MIRROR STAGE — Mobile top (~60%), Desktop right (62%) */
+    .mirrors-stage-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 58svh;
+      min-height: 360px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    /* Soft reflective salon floor */
+    .reflective-floor {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 0;
+      height: 28%;
+      background: linear-gradient(
+        180deg,
+        rgba(235, 214, 196, 0.18) 0%,
+        rgba(241, 224, 209, 0.65) 45%,
+        rgba(246, 235, 225, 0.96) 100%
+      );
+      border-top: 1px solid rgba(212, 176, 117, 0.24);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .reflective-floor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 58% 72% at 50% 8%,
+        rgba(255, 244, 238, 0.68) 0%,
+        rgba(212, 176, 117, 0.14) 48%,
+        transparent 75%
+      );
+    }
+
+    /* 3D Perspective Viewport */
+    .mirrors-perspective {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      perspective: 1450px;
+      perspective-origin: 50% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .mirrors-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+      transition: transform 140ms ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Individual Tall Arched Champagne-Gold Mirror */
+    .mirror-card {
+      position: absolute;
+      pointer-events: auto;
+      width: var(--mirror-w, 205px);
+      height: var(--mirror-h, 330px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform-style: preserve-3d;
+      transform:
+        translate3d(calc(var(--tx, 0px) + var(--drift-x, 0px)), calc(var(--ty, 0px) + var(--drift-y, 0px)), var(--tz, 0px))
+        rotateY(var(--ry, 0deg))
+        scale(var(--sc, 1));
+      opacity: var(--op, 1);
+      filter: brightness(var(--br, 1));
+      transition:
+        transform 780ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 650ms ease,
+        filter 650ms ease;
+      will-change: transform, opacity, filter;
+      cursor: pointer;
+    }
+
+    .mirror-card.is-dragging {
+      transition: none;
+    }
+
+    .mirror-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      border-radius: 999px 999px 18px 18px;
+      background: linear-gradient(
+        145deg,
+        var(--gold-light) 0%,
+        var(--gold) 36%,
+        var(--gold-deep) 68%,
+        var(--gold-light) 100%
+      );
+      box-shadow:
+        0 26px 48px rgba(51, 31, 26, 0.16),
+        0 0 0 1px rgba(255, 250, 240, 0.7) inset,
+        0 0 38px rgba(239, 204, 200, var(--halo, 0.12));
+    }
+
+    .mirror-glass {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 999px 999px 13px 13px;
+      background: linear-gradient(170deg, #f6ebe1 0%, #ead8ca 55%, #dfcbbd 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle glass diagonal sheen */
+    .mirror-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        122deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.08) 28%,
+        transparent 46%,
+        rgba(255, 247, 238, 0.18) 100%
+      );
+      z-index: 3;
+    }
+
+    .mirror-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Clean labelled placeholder shown until user adds their 7 photos */
+    .mirror-placeholder {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem 1.1rem;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 249, 244, 0.9), rgba(235, 217, 203, 0.72)),
+        linear-gradient(180deg, #f7ede5 0%, #e9d7c9 100%);
+    }
+
+    .placeholder-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--gold-deep);
+      line-height: 1;
+    }
+
+    .placeholder-title {
+      margin-top: 0.55rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+
+    .placeholder-tag {
+      margin-top: 0.5rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(169, 131, 73, 0.65);
+      background: rgba(255, 252, 248, 0.72);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso-soft);
+    }
+
+    .mirror-label-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 0.8rem;
+      transform: translateX(-50%);
+      z-index: 4;
+      white-space: nowrap;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(51, 31, 26, 0.78);
+      color: var(--ivory);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      opacity: var(--label-op, 0);
+      transition: opacity 350ms ease;
+    }
+
+    /* Reflection directly under each mirror on the polished floor */
+    .mirror-reflection {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: calc(100% + 6px);
+      height: 22%;
+      border-radius: 18px 18px 999px 999px;
+      background: linear-gradient(
+        180deg,
+        rgba(212, 176, 117, 0.24) 0%,
+        rgba(239, 204, 200, 0.14) 38%,
+        transparent 100%
+      );
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* Mirror Navigation Controls */
+    .mirror-controls {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(250, 243, 236, 0.88);
+      border: 1px solid rgba(212, 176, 117, 0.45);
+      box-shadow: 0 8px 20px rgba(51, 31, 26, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 31, 26, 0.15);
+      background: #ffffff;
+      color: var(--espresso);
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--ivory-warm);
+      border-color: var(--espresso);
+    }
+
+    .dots-group {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0 0.25rem;
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(51, 31, 26, 0.24);
+      cursor: pointer;
+      transition: width 220ms ease, background-color 220ms ease;
+    }
+
+    .dot-btn[aria-current="true"] {
+      width: 22px;
+      background: var(--espresso);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* DESKTOP LAYOUT (>= 960px): 38% left text, 62% right mirrors (~80vh centre mirror) */
+    @media (min-width: 960px) {
+      .hen-hero {
+        flex-direction: row;
+        height: 100svh;
+      }
+
+      .hero-copy {
+        flex: 0 0 38%;
+        width: 38%;
+        height: 100%;
+        padding: 3rem 2.75rem 3rem clamp(2.5rem, 5vw, 5.25rem);
+        background: linear-gradient(
+          90deg,
+          var(--ivory) 0%,
+          rgba(250, 243, 236, 0.96) 86%,
+          rgba(250, 243, 236, 0) 100%
+        );
+        border-top: 0;
+      }
+
+      .hero-copy-inner {
+        margin: 0;
+      }
+
+      .eyebrow {
+        font-size: 0.76rem;
+      }
+
+      .headline {
+        font-size: clamp(2.75rem, 4.1vw, 4.35rem);
+      }
+
+      .subline {
+        font-size: 1.05rem;
+      }
+
+      .cta-row {
+        margin-top: 1.8rem;
+      }
+
+      .mirrors-stage-wrap {
+        flex: 1 1 62%;
+        width: 62%;
+        height: 100svh;
+      }
+
+      .reflective-floor {
+        height: 22%;
+      }
+
+      .mirror-controls {
+        bottom: 1.35rem;
+      }
+    }
+
+    /* Respect reduced motion preferences strictly */
+    @media (prefers-reduced-motion: reduce) {
+      .mirror-card,
+      .mirrors-rig,
+      .btn,
+      .dot-btn,
+      .mirror-label-pill {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section
+      class="hen-hero"
+      aria-label="HEN Salon Bangalore — 3D Service Mirrors Hero"
+    >
+      <div class="salon-room-light" aria-hidden="true"></div>
+
+      <!-- Left Column (Desktop 38%) / Bottom Block (Mobile ~40%) -->
+      <div class="hero-copy">
+        <div class="hero-copy-inner">
+          <div class="brand-mark">
+            <span>HEN</span>
+            <span class="brand-rule" aria-hidden="true"></span>
+          </div>
+
+          <p class="eyebrow">Hair &bull; Eyes &bull; Nails &bull; Korean Colour Analysis</p>
+          <h1 class="headline">Naturally Enhanced. Professionally Perfected.</h1>
+          <p class="subline">Premium extensions and beauty services in Bangalore.</p>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://hensalon.in/book-appointment/"
+            >
+              Book Appointment
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://hensalon.in/service/"
+            >
+              View Services
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stage (Desktop 62%) / Top Stage (Mobile ~60%) -->
+      <div
+        id="mirrors-stage"
+        class="mirrors-stage-wrap"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Seven HEN Salon service mirrors"
+        tabindex="0"
+      >
+        <div class="reflective-floor" aria-hidden="true"></div>
+
+        <div class="mirrors-perspective">
+          <div id="mirrors-rig" class="mirrors-rig"></div>
+        </div>
+
+        <div class="mirror-controls" aria-label="Mirror gallery controls">
+          <button
+            id="prev-btn"
+            type="button"
+            class="ctrl-btn"
+            aria-label="Previous service mirror"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div id="dots-group" class="dots-group" role="tablist" aria-label="Choose a service mirror"></div>
+
+          <button
+            id="next-btn"
+            type="button"
+            class="ctrl-btn"
+            aria-label="Next service mirror"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button
+            id="pause-btn"
+            type="button"
+            class="ctrl-btn"
+            aria-pressed="false"
+            aria-label="Pause automatic mirror rotation"
+          >
+            <svg id="pause-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg id="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+        </div>
+
+        <p id="live-status" class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      /**
+       * ADD YOUR 7 UPLOADED PHOTOS HERE:
+       * Replace `photo: ""` with each photo path/URL (e.g. "./photos/hair.jpg").
+       * Leave `photo: ""` to show the clean labelled placeholder until added.
+       * `crop`: CSS object-position so faces, hands, and nails remain fully visible.
+       */
+      const MIRRORS = [
+        {
+          id: "01",
+          title: "Remy Hair Extensions",
+          placeholderLabel: "Photo 01 · Hair Extensions",
+          alt: "HEN Salon Remy human hair extensions and styling",
+          photo: "",
+          crop: "center 20%"
+        },
+        {
+          id: "02",
+          title: "Eyelash Extensions",
+          placeholderLabel: "Photo 02 · Eyelashes",
+          alt: "HEN Salon Classic and Volume eyelash extensions",
+          photo: "",
+          crop: "center 25%"
+        },
+        {
+          id: "03",
+          title: "Nail Extensions & Gel Art",
+          placeholderLabel: "Photo 03 · Nails & Hands",
+          alt: "HEN Salon nail extensions and glossy gel polish",
+          photo: "",
+          crop: "center 50%"
+        },
+        {
+          id: "04",
+          title: "Korean Colour Analysis",
+          placeholderLabel: "Photo 04 · Colour Analysis",
+          alt: "HEN Salon Korean seasonal colour analysis consultation",
+          photo: "",
+          crop: "center 22%"
+        },
+        {
+          id: "05",
+          title: "Hair Colour & Nanoplasty",
+          placeholderLabel: "Photo 05 · Hair Colour & Spa",
+          alt: "HEN Salon hair colour, Nanoplasty and keratin care",
+          photo: "",
+          crop: "center 20%"
+        },
+        {
+          id: "06",
+          title: "Permanent Makeup",
+          placeholderLabel: "Photo 06 · Permanent Makeup",
+          alt: "HEN Salon brow and lip permanent makeup artistry",
+          photo: "",
+          crop: "center 24%"
+        },
+        {
+          id: "07",
+          title: "Korean Glass Skin & Facials",
+          placeholderLabel: "Photo 07 · Facials & Glow",
+          alt: "HEN Salon Korean glass skin and facial treatments",
+          photo: "",
+          crop: "center 22%"
+        }
+      ];
+
+      const AUTO_INTERVAL_MS = 5000;
+      const PAUSE_RESUME_DELAY_MS = 8000;
+
+      const stage = document.getElementById("mirrors-stage");
+      const rig = document.getElementById("mirrors-rig");
+      const dotsGroup = document.getElementById("dots-group");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const pauseBtn = document.getElementById("pause-btn");
+      const pauseIcon = document.getElementById("pause-icon");
+      const playIcon = document.getElementById("play-icon");
+      const liveStatus = document.getElementById("live-status");
+
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let prefersReduced = reducedMotionQuery.matches;
+
+      let activeIndex = 0;
+      let userPaused = false;
+      let interactionHoldUntil = 0;
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+      let isDragging = false;
+
+      let targetTiltX = 0;
+      let targetTiltY = 0;
+      let currentTiltX = 0;
+      let currentTiltY = 0;
+
+      const cardEls = [];
+      const dotEls = [];
+
+      // Build the 7 tall arched mirrors and dots
+      MIRRORS.forEach((item, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "mirror-card";
+        card.setAttribute("aria-label", `Mirror ${item.id}: ${item.title}`);
+
+        const frame = document.createElement("div");
+        frame.className = "mirror-frame";
+
+        const glass = document.createElement("div");
+        glass.className = "mirror-glass";
+
+        if (item.photo) {
+          const img = document.createElement("img");
+          img.className = "mirror-photo";
+          img.src = item.photo;
+          img.alt = item.alt;
+          img.style.objectPosition = item.crop || "center 20%";
+          img.loading = index === 0 ? "eager" : "lazy";
+          img.decoding = "async";
+          glass.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "mirror-placeholder";
+          ph.innerHTML =
+            '<span class="placeholder-num">' + item.id + "</span>" +
+            '<span class="placeholder-title">' + item.title + "</span>" +
+            '<span class="placeholder-tag">' + item.placeholderLabel + "</span>";
+          glass.appendChild(ph);
+        }
+
+        const pill = document.createElement("span");
+        pill.className = "mirror-label-pill";
+        pill.textContent = item.title;
+        glass.appendChild(pill);
+
+        const reflection = document.createElement("div");
+        reflection.className = "mirror-reflection";
+        reflection.setAttribute("aria-hidden", "true");
+
+        frame.appendChild(glass);
+        card.appendChild(frame);
+        card.appendChild(reflection);
+
+        card.addEventListener("click", () => {
+          if (Math.abs(dragDeltaX) > 10) return;
+          holdAutoPlay();
+          goTo(index);
+        });
+
+        rig.appendChild(card);
+        cardEls.push(card);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot-btn";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Show ${item.title}`);
+        dot.addEventListener("click", () => {
+          holdAutoPlay();
+          goTo(index);
+        });
+        dotsGroup.appendChild(dot);
+        dotEls.push(dot);
+      });
+
+      function wrapOffset(index, center, total) {
+        let diff = index - center;
+        const half = total / 2;
+        if (diff > half) diff -= total;
+        if (diff < -half) diff += total;
+        return diff;
+      }
+
+      function computeMirrorDimensions() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isDesktop = vw >= 960;
+
+        // Centre mirror ~80% of screen height on desktop, proportional inside 60% top stage on mobile
+        const mirrorH = isDesktop
+          ? Math.round(Math.min(Math.max(vh * 0.78, 430), 740))
+          : Math.round(Math.min(Math.max(vh * 0.43, 250), 370));
+        const mirrorW = Math.round(mirrorH * 0.56);
+
+        stage.style.setProperty("--mirror-h", mirrorH + "px");
+        stage.style.setProperty("--mirror-w", mirrorW + "px");
+
+        return { isDesktop, mirrorW, mirrorH };
+      }
+
+      function renderMirrors(dragOffsetRatio) {
+        const { isDesktop, mirrorW } = computeMirrorDimensions();
+        const total = MIRRORS.length;
+        const curveSpreadX = isDesktop ? mirrorW * 0.66 : mirrorW * 0.64;
+        const curveDepthZ = isDesktop ? 135 : 95;
+        const dragShift = dragOffsetRatio || 0;
+
+        cardEls.forEach((card, i) => {
+          const offset = wrapOffset(i, activeIndex, total) + dragShift;
+          const abs = Math.abs(offset);
+          const isCenter = abs < 0.35;
+
+          const angleRad = offset * 0.36;
+          const tx = Math.sin(angleRad) * curveSpreadX * 2.15;
+          const tz = isCenter ? 195 : Math.max(12, 130 - abs * (isDesktop ? 55 : 42));
+          const ty = isDesktop ? abs * 8 : abs * 5;
+          const ry = -offset * (isDesktop ? 21 : 19);
+          const sc = isCenter ? 0.94 : Math.max(0.66, 0.85 - abs * 0.08);
+          const op = abs > 2.85 ? 0 : Math.max(0.32, 1 - abs * 0.24);
+          const br = isCenter ? 1.03 : Math.max(0.72, 0.93 - abs * 0.08);
+          const zIndex = 30 - Math.round(abs * 5);
+
+          card.style.zIndex = String(zIndex);
+          card.style.setProperty("--tx", tx.toFixed(1) + "px");
+          card.style.setProperty("--ty", ty.toFixed(1) + "px");
+          card.style.setProperty("--tz", tz.toFixed(1) + "px");
+          card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          card.style.setProperty("--sc", sc.toFixed(3));
+          card.style.setProperty("--op", op.toFixed(3));
+          card.style.setProperty("--br", br.toFixed(3));
+          card.style.setProperty("--halo", isCenter ? "0.42" : "0.08");
+          card.style.setProperty("--label-op", isCenter ? "1" : "0");
+          card.setAttribute("aria-current", isCenter ? "true" : "false");
+        });
+
+        dotEls.forEach((dot, i) => {
+          const active = i === activeIndex;
+          dot.setAttribute("aria-current", active ? "true" : "false");
+          dot.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        const activeItem = MIRRORS[activeIndex];
+        liveStatus.textContent = `Showing mirror ${activeItem.id} of 0${total}: ${activeItem.title}`;
+      }
+
+      function goTo(index) {
+        const total = MIRRORS.length;
+        activeIndex = ((index % total) + total) % total;
+        renderMirrors(0);
+      }
+
+      function holdAutoPlay() {
+        interactionHoldUntil = Date.now() + PAUSE_RESUME_DELAY_MS;
+      }
+
+      function updatePauseUI() {
+        const effectivelyPaused = userPaused || prefersReduced;
+        pauseBtn.setAttribute("aria-pressed", String(userPaused));
+        pauseBtn.setAttribute(
+          "aria-label",
+          userPaused ? "Resume automatic mirror rotation" : "Pause automatic mirror rotation"
+        );
+        pauseIcon.style.display = effectivelyPaused ? "none" : "block";
+        playIcon.style.display = effectivelyPaused ? "block" : "none";
+      }
+
+      prevBtn.addEventListener("click", () => {
+        holdAutoPlay();
+        goTo(activeIndex - 1);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        holdAutoPlay();
+        goTo(activeIndex + 1);
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        updatePauseUI();
+      });
+
+      // Keyboard navigation inside the mirror region
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          holdAutoPlay();
+          goTo(activeIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          holdAutoPlay();
+          goTo(activeIndex + 1);
+        }
+      });
+
+      // Swipe / drag support without blocking normal vertical scroll
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".mirror-controls")) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        holdAutoPlay();
+        cardEls.forEach((c) => c.classList.add("is-dragging"));
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        if (!prefersReduced && rect.width > 0 && rect.height > 0) {
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          targetTiltX = Math.max(-1, Math.min(1, nx)) * 4.2;
+          targetTiltY = Math.max(-1, Math.min(1, ny)) * -3.0;
+        }
+
+        if (!isDragging) return;
+        dragDeltaX = e.clientX - dragStartX;
+        renderMirrors(Math.max(-1.1, Math.min(1.1, dragDeltaX / 220)));
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        cardEls.forEach((c) => c.classList.remove("is-dragging"));
+        if (dragDeltaX < -42) {
+          goTo(activeIndex + 1);
+        } else if (dragDeltaX > 42) {
+          goTo(activeIndex - 1);
+        } else {
+          renderMirrors(0);
+        }
+        window.setTimeout(() => {
+          dragDeltaX = 0;
+        }, 60);
+      }
+
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+      stage.addEventListener("pointerleave", () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
+
+      // Pause auto-play while hovering controls
+      stage.addEventListener("mouseenter", () => {
+        interactionHoldUntil = Math.max(interactionHoldUntil, Date.now() + 2000);
+      });
+
+      // Auto-advance every 5 seconds unless paused or reduced-motion
+      window.setInterval(() => {
+        if (prefersReduced || userPaused || isDragging) return;
+        if (Date.now() < interactionHoldUntil) return;
+        goTo(activeIndex + 1);
+      }, AUTO_INTERVAL_MS);
+
+      // Gentle ambient camera drift & smooth pointer 3D tilt loop
+      let rafId = 0;
+      function animate(now) {
+        if (!prefersReduced) {
+          const t = now * 0.001;
+          currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+          currentTiltY += (targetTiltY - currentTiltY) * 0.08;
+          rig.style.setProperty("--tilt-x", currentTiltX.toFixed(2) + "deg");
+          rig.style.setProperty("--tilt-y", currentTiltY.toFixed(2) + "deg");
+
+          const driftX = Math.sin(t * 0.42) * 5;
+          const driftY = Math.cos(t * 0.34) * 4;
+          rig.style.setProperty("--drift-x", driftX.toFixed(2) + "px");
+          rig.style.setProperty("--drift-y", driftY.toFixed(2) + "px");
+        }
+        rafId = window.requestAnimationFrame(animate);
+      }
+
+      reducedMotionQuery.addEventListener("change", (e) => {
+        prefersReduced = e.matches;
+        if (prefersReduced) {
+          rig.style.setProperty("--tilt-x", "0deg");
+          rig.style.setProperty("--tilt-y", "0deg");
+          rig.style.setProperty("--drift-x", "0px");
+          rig.style.setProperty("--drift-y", "0px");
+        }
+        updatePauseUI();
+        renderMirrors(0);
+      });
+
+      window.addEventListener("resize", () => renderMirrors(0), { passive: true });
+
+      updatePauseUI();
+      renderMirrors(0);
+      rafId = window.requestAnimationFrame(animate);
+
+      window.addEventListener("beforeunload", () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    })();
+  </script>
+</body>
+</html>
