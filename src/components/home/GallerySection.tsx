@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { homeSectionsData } from "@/data/home";
 import {
   useFinePointer,
@@ -110,11 +110,11 @@ const ROW_TWO_ITEMS: GalleryPhoto[] = [
 export function GallerySection() {
   const shouldReduceMotion = useReducedMotionPreference();
   const isFinePointer = useFinePointer();
-  const [userPaused, setUserPaused] = useState(false);
+  const [touchPaused, setTouchPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
 
   const allowHoverTilt = isFinePointer && !shouldReduceMotion;
-  const isMarqueePaused = shouldReduceMotion || userPaused || hoverPaused;
+  const isMarqueePaused = shouldReduceMotion || touchPaused || hoverPaused;
 
   return (
     <section
@@ -151,40 +151,17 @@ export function GallerySection() {
 
       {/* Two Auto-Moving Image Rows in Opposite Directions */}
       <div className="mt-10">
-        <div className="mx-auto mb-5 flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-5 max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold/85">
             Lookbook Gallery · Opposite Flow
           </p>
-
-          {!shouldReduceMotion && (
-            <button
-              type="button"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-label={
-                userPaused
-                  ? "Resume lookbook motion"
-                  : "Pause lookbook motion"
-              }
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-gold/35 bg-plum-deep px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:bg-gold hover:text-plum"
-            >
-              {userPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Resume</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Pause</span>
-                </>
-              )}
-            </button>
-          )}
         </div>
 
         <div
           className="space-y-5 sm:space-y-6"
-          onTouchStart={() => setUserPaused(true)}
+          onTouchStart={() => setTouchPaused(true)}
+          onTouchEnd={() => setTouchPaused(false)}
+          onTouchCancel={() => setTouchPaused(false)}
           onMouseEnter={() => {
             if (isFinePointer) setHoverPaused(true);
           }}
