@@ -43,6 +43,11 @@ export const serviceCategories: ServiceCategory[] = [
         indicativePrice: "From ₹249 per strand",
       },
       {
+        name: "Hair Patch",
+        summary:
+          "Custom-measured non-surgical hair patch fitting and temple blending tailored during a private studio consultation.",
+      },
+      {
         name: "Cut & Styling",
         summary:
           "Tailored haircuts and effortless blow-dry styling designed for your face shape.",
@@ -282,6 +287,7 @@ export const additionalTreatments: AdditionalTreatmentGroup = {
 
 export const bookingServiceOptions: string[] = [
   "Hair — Remy Human Hair Extensions (from ₹249/strand)",
+  "Hair — Hair Patch Consultation",
   "Hair — Cut & Styling / Colour",
   "Hair — Nanoplasty / Keratin / Botox / Hair Spa",
   "Eyelashes — Classic Extensions (from ₹2,499)",

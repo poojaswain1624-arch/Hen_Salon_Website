@@ -2,7 +2,7 @@ import { stockPhotos } from "./stockPhotos";
 
 export interface TransformationStep {
   stepNumber: string;
-  phase: "Consultation" | "Craft" | "Reveal";
+  phase: "Consultation" | "Craft" | "Finishing" | "Reveal";
   title: string;
   image: string;
   alt: string;
@@ -13,20 +13,24 @@ export interface HeroTransformationService {
   serviceName: string;
   categoryLabel: string;
   headline: string;
+  headlineLead: string;
+  accentPhrases: [string, string];
   description: string;
   startingPrice?: string;
   priceDisclaimer?: string;
   bookServiceValue: string;
   detailHref: string;
-  steps: [TransformationStep, TransformationStep, TransformationStep];
+  steps: TransformationStep[];
 }
 
 export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "hair",
     serviceName: "Hair",
-    categoryLabel: "Remy Extensions & Hair Care",
+    categoryLabel: "Bangalore · Hair, Lashes, Nails & Colour",
     headline: "Naturally Enhanced. Professionally Perfected.",
+    headlineLead: "Naturally Enhanced.",
+    accentPhrases: ["professionally perfected", "tailored to your texture"],
     description:
       "Remy human hair extensions, precision cut and colour, Nanoplasty, Keratin, Botox hair treatment, and restorative hair spa.",
     startingPrice: "From ₹249 per strand",
@@ -58,10 +62,54 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
     ],
   },
   {
+    id: "hair-patch",
+    serviceName: "Hair Patch",
+    categoryLabel: "Custom Non-Surgical Solutions",
+    headline: "Bespoke Hair Patch & Natural Blending.",
+    headlineLead: "Hair Patch, blended",
+    accentPhrases: ["with natural density", "through private consultation"],
+    description:
+      "Private consultation, custom scalp measurement, breathable natural-density fitting, and precision blending tailored to your hairline.",
+    bookServiceValue: "Hair — Hair Patch Consultation",
+    detailHref: "/services/hair",
+    steps: [
+      {
+        stepNumber: "01",
+        phase: "Consultation",
+        title: "Density & Patch Matching",
+        image: "/images/hen-studio/hair-patch-1.webp",
+        alt: "HEN Salon specialist presenting a natural human hair patch during client consultation",
+      },
+      {
+        stepNumber: "02",
+        phase: "Craft",
+        title: "Custom Scalp Measurement",
+        image: "/images/hen-studio/hair-patch-2.webp",
+        alt: "Precision scalp measurement and crown alignment for custom hair patch fitting at HEN Salon",
+      },
+      {
+        stepNumber: "03",
+        phase: "Finishing",
+        title: "Scissor & Temple Blending",
+        image: "/images/hen-studio/hair-patch-3.webp",
+        alt: "Stylist trimming and blending hair patch edges into natural sideburns at HEN Salon",
+      },
+      {
+        stepNumber: "04",
+        phase: "Reveal",
+        title: "Natural Volume & Confidence",
+        image: "/images/hen-studio/hair-patch-4.webp",
+        alt: "Smiling client after custom hair patch styling and blending at HEN Salon",
+      },
+    ],
+  },
+  {
     id: "eyelashes",
     serviceName: "Eyelashes",
     categoryLabel: "Custom Eye Mapping",
     headline: "Featherlight Curl & Natural Fullness.",
+    headlineLead: "Featherlight curl &",
+    accentPhrases: ["natural lash fullness", "mapped to your eye shape"],
     description:
       "Classic, Hybrid, Volume, and 3D/5D eyelash extensions alongside gentle natural lash lifts mapped to your eye symmetry.",
     startingPrice: "Classic from ₹2,499",
@@ -97,6 +145,8 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
     serviceName: "Nails",
     categoryLabel: "Sculpted Length & Gloss",
     headline: "Mirror-Shine Gel & Refined Nail Art.",
+    headlineLead: "Mirror-shine gel &",
+    accentPhrases: ["sculpted nail artistry", "refined gloss finishes"],
     description:
       "Sculpted nail extensions, flexible gel extensions, chip-resistant gel polish, and delicate minimalist nail art.",
     startingPrice: "Gel polish from ₹799",
@@ -132,6 +182,8 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
     serviceName: "Permanent Makeup",
     categoryLabel: "Brows & Lip Artistry",
     headline: "Balanced Brows & Effortless Lip Tone.",
+    headlineLead: "Balanced brows &",
+    accentPhrases: ["effortless daily tone", "golden-ratio symmetry"],
     description:
       "Golden-ratio facial mapping and undertone-matched pigments crafted for soft, natural daily definition.",
     bookServiceValue: "Permanent Makeup",
@@ -165,6 +217,8 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
     serviceName: "Korean Colour Analysis",
     categoryLabel: "Seasonal Palette Consultation",
     headline: "Shades Curated for Your Undertone.",
+    headlineLead: "Discover the shades",
+    accentPhrases: ["made for your undertone", "seasonal palette harmony"],
     description:
       "Identify your Spring, Summer, Autumn, or Winter seasonal palette to harmonize hair colour, nails, and makeup.",
     startingPrice: "₹1,999",
@@ -200,6 +254,8 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
     serviceName: "Skin & Body",
     categoryLabel: "Facials, Glass Skin & Spa",
     headline: "Luminous Skin & Restorative Calm.",
+    headlineLead: "Luminous skin &",
+    accentPhrases: ["restorative studio calm", "Korean glass skin care"],
     description:
       "Korean glass skin facials, tailored skincare rituals, and relaxing massage and body care in Bangalore.",
     bookServiceValue:
@@ -444,13 +500,85 @@ export const homeSectionsData = {
     },
   ],
   gallery: [
-    { ...stockPhotos.hair, title: "Hair Studio & Styling" },
-    { ...stockPhotos.eyelashes, title: "Featherlight Eyelash Curl" },
-    { ...stockPhotos.nails, title: "Glossy Gel Manicure" },
-    { ...stockPhotos.colourAnalysis, title: "Seasonal Colour Palettes" },
-    { ...stockPhotos.lipArtistry, title: "Precision Lip & Brow Detail" },
-    { ...stockPhotos.skincare, title: "Korean Glass Skin & Facials" },
-    { ...stockPhotos.nailsArt, title: "Minimalist Blush Nail Shades" },
-    { ...stockPhotos.studio, title: "Modern Salon Sanctuary" },
+    {
+      src: "/images/instagram/ig-december-nails.webp",
+      alt: "Glossy French and blush gel nail extensions crafted at HEN Salon Bangalore",
+      category: "Nails Studio · @hen.salon",
+      title: "Custom Gel & Nail Art",
+      shortcode: "DhQIt5hyIKU",
+      instagramUrl: "https://www.instagram.com/hen.salon/reel/DhQIt5hyIKU/",
+    },
+    {
+      src: "/images/instagram/ig-hair-colour.webp",
+      alt: "Global brown hair colour wash and gloss session at HEN Salon Bangalore",
+      category: "Hair Colour · @hen.salon",
+      title: "Global Hair Colour & Shine",
+      shortcode: "DhVN8kYyESx",
+      instagramUrl: "https://www.instagram.com/hen.salon/reel/DhVN8kYyESx/",
+    },
+    {
+      src: "/images/instagram/ig-eyelashes-varieties.webp",
+      alt: "Eyelash extension styles and custom curl options at HEN Salon Bangalore",
+      category: "Eyelash Studio · @hen.salon",
+      title: "Custom Lash Extensions",
+      shortcode: "Dfwo9zdyWGg",
+      instagramUrl: "https://www.instagram.com/hen.salon/reel/Dfwo9zdyWGg/",
+    },
+    {
+      src: "/images/instagram/ig-hair-patch.webp",
+      alt: "Non-surgical custom hair patch fitting in studio at HEN Salon Bangalore",
+      category: "Hair Patch · @hen.salon",
+      title: "Hair Patch Transformation",
+      shortcode: "De8mDMKSv3K",
+      instagramUrl: "https://www.instagram.com/hen.salon/reel/De8mDMKSv3K/",
+    },
+    {
+      src: "/images/instagram/ig-celebrity-visit.webp",
+      alt: "Celebrity guest S Sreesanth visiting HEN Salon Bangalore",
+      category: "Studio Guest · @hen.salon",
+      title: "Hosted at HEN Bangalore",
+      shortcode: "DhNiqzyNEGr",
+      instagramUrl: "https://www.instagram.com/hen.salon/reel/DhNiqzyNEGr/",
+    },
+    {
+      src: "/images/instagram/ig-hair-extensions.webp",
+      alt: "Remy human hair extensions blending before and after at HEN Salon",
+      category: "Hair Extensions · @hen.salon",
+      title: "Seamless Hair Extensions",
+      shortcode: "Df6LpLlv0Ol",
+      instagramUrl: "https://www.instagram.com/shelly_lather/reel/Df6LpLlv0Ol/",
+    },
+    {
+      src: "/images/instagram/ig-nails-studio.webp",
+      alt: "Bold custom-length nail art showcase at HEN Salon Kammanahalli & Banashankari",
+      category: "Nail Studio · @hen.salon",
+      title: "Sculpted Statement Nails",
+      shortcode: "Df7KIV1yI-T",
+      instagramUrl: "https://www.instagram.com/hen.salon/reel/Df7KIV1yI-T/",
+    },
+    {
+      src: "/images/instagram/ig-banashankari-colour.webp",
+      alt: "Hair colour transformation at HEN Salon Banashankari branch",
+      category: "Banashankari · @hen.salon",
+      title: "Glossy Hair Transformation",
+      shortcode: "DfhQYZuzem9",
+      instagramUrl: "https://www.instagram.com/dekahritika_/reel/DfhQYZuzem9/",
+    },
+    {
+      src: "/images/instagram/ig-pamper-nails-hair.webp",
+      alt: "Custom manicure and patterned gel nail extensions at HEN Salon",
+      category: "Client Look · @hen.salon",
+      title: "Studio Pamper & Nails",
+      shortcode: "DhfKKbpypTr",
+      instagramUrl: "https://www.instagram.com/shakynah_rao/reel/DhfKKbpypTr/",
+    },
+    {
+      src: "/images/instagram/ig-christmas-nails.webp",
+      alt: "Client showcasing almond nail extensions at HEN Salon Bangalore",
+      category: "Nail Extensions · @hen.salon",
+      title: "Almond Gel Extensions",
+      shortcode: "DhW2NJ0gAwT",
+      instagramUrl: "https://www.instagram.com/nooranizamx/reel/DhW2NJ0gAwT/",
+    },
   ],
 };

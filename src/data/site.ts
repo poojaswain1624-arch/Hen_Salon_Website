@@ -20,8 +20,8 @@ export const siteConfig = {
   hours: "Monday to Sunday, 10 am to 8 pm",
   socials: {
     instagram: {
-      handle: "@haireyenail",
-      url: "https://www.instagram.com/haireyenail/",
+      handle: "@hen.salon",
+      url: "https://www.instagram.com/hen.salon/",
     },
     youtube: {
       handle: "@HENHairEyeNail",
