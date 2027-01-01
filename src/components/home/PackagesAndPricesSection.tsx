@@ -6,7 +6,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectCoverflow, Keyboard, A11y } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import { homeSectionsData } from "@/data/home";
@@ -77,9 +77,9 @@ function InteractiveLuxuryCard({
       }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative h-full overflow-hidden rounded-3xl border border-gold/45 shadow-[0_14px_34px_-14px_rgba(42,21,32,0.14),0_4px_14px_-4px_rgba(227,192,141,0.3)] transition-shadow duration-300 ${
+      className={`relative h-full overflow-hidden rounded-3xl border border-gold/80 shadow-[0_14px_34px_-14px_rgba(75,54,64,0.12)] transition-shadow duration-300 ${
         allowHoverTilt
-          ? "hover:border-gold/80 hover:shadow-[0_22px_44px_-14px_rgba(42,21,32,0.2),0_8px_20px_-4px_rgba(227,192,141,0.38)]"
+          ? "hover:border-mauve/65 hover:shadow-[0_22px_44px_-14px_rgba(75,54,64,0.18)]"
           : ""
       } ${className}`}
     >
@@ -89,7 +89,7 @@ function InteractiveLuxuryCard({
           initial={false}
           animate={
             hovered
-              ? { x: ["-130%", "140%"], opacity: [0, 0.5, 0] }
+              ? { x: ["-130%", "140%"], opacity: [0, 0.45, 0] }
               : { x: "-130%", opacity: 0 }
           }
           transition={{ duration: 0.75, ease: "easeOut" }}
@@ -102,7 +102,6 @@ function InteractiveLuxuryCard({
 }
 
 const PRICING_ITEMS = homeSectionsData.indicativePricing;
-// Duplicate the 4 items once so looping centered coverflow always flanks the centre card cleanly without side gaps.
 const COVERFLOW_SLIDES = [...PRICING_ITEMS, ...PRICING_ITEMS].map(
   (item, idx) => ({
     ...item,
@@ -110,6 +109,19 @@ const COVERFLOW_SLIDES = [...PRICING_ITEMS, ...PRICING_ITEMS].map(
     logicalIndex: idx % PRICING_ITEMS.length,
   })
 );
+
+function renderFormattedPrice(priceText: string) {
+  const hasFrom = priceText.toLowerCase().startsWith("from ");
+  const numericPart = hasFrom ? priceText.slice(5) : priceText;
+  return (
+    <p className="hen-price mt-2.5 flex items-baseline gap-1.5 text-2xl text-mauve sm:text-[1.75rem]">
+      {hasFrom && (
+        <span className="font-sans text-sm font-medium text-plum">From</span>
+      )}
+      <span>{numericPart}</span>
+    </p>
+  );
+}
 
 export function PackagesAndPricesSection() {
   const isClient = useIsClient();
@@ -151,30 +163,31 @@ export function PackagesAndPricesSection() {
       aria-labelledby="packages-heading"
       className="relative overflow-hidden bg-ivory py-12 text-plum sm:py-16"
     >
-      {/* Subtle decorative blush glows */}
+      {/* Subtle Petal Tint glows behind cards */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -left-20 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(238,216,213,0.8)_0%,rgba(238,216,213,0)_70%)] blur-2xl"
+        className="pointer-events-none absolute -top-16 -left-20 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(244,228,234,0.85)_0%,rgba(244,228,234,0)_70%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-5rem] bottom-8 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(238,216,213,0.75)_0%,rgba(227,192,141,0.16)_48%,rgba(238,216,213,0)_72%)] blur-2xl"
+        className="pointer-events-none absolute right-[-5rem] bottom-8 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(244,228,234,0.8)_0%,rgba(216,195,165,0.18)_48%,rgba(244,228,234,0)_72%)] blur-2xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Heading on the left, Explore Packages button on the right */}
+        {/* Heading on the left, Explore Packages CTA on the right */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-plum/70">
-              Indicative Pricing & Curated Packages
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
+              Indicative Pricing
             </p>
             <h2
               id="packages-heading"
-              className="mt-3 font-display text-3xl font-medium tracking-tight text-plum sm:text-4xl"
+              className="mt-3 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum"
             >
-              Transparent Starting Prices & Tailored Combinations
+              Transparent Starting Prices & Tailored{" "}
+              <span className="italic text-mauve">Combinations</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-plum/85">
+            <p className="mt-3 text-base leading-[1.65] text-plum">
               {siteConfig.pricingDisclaimer}
             </p>
           </div>
@@ -182,18 +195,14 @@ export function PackagesAndPricesSection() {
           <div className="shrink-0">
             <Link
               href="/packages"
-              className="group inline-flex min-h-[46px] items-center gap-2 self-start rounded-full border border-plum/30 bg-ivory-soft/90 px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-plum shadow-sm transition-colors hover:border-plum hover:bg-plum hover:text-ivory"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-mauve bg-white px-6 text-base font-semibold tracking-[0.02em] text-mauve transition-colors hover:bg-mauve hover:text-ivory"
             >
-              <span>Explore Packages</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 md:group-hover:translate-x-1"
-                aria-hidden="true"
-              />
+              Explore Packages
             </Link>
           </div>
         </div>
 
-        {/* Studio Film on the Left + Automated Pricing & Packages Coverflow on the Right */}
+        {/* Studio Film on the Left + Automated Pricing Coverflow on the Right */}
         <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <StudioVideoPlayer />
@@ -205,7 +214,7 @@ export function PackagesAndPricesSection() {
                 {PRICING_ITEMS.map((item, idx) => (
                   <div
                     key={item.service}
-                    className="rounded-3xl border border-gold/45 bg-ivory-soft/95 p-5 shadow-sm"
+                    className="rounded-3xl border border-gold/80 bg-blush p-5 shadow-sm"
                   >
                     <Link
                       href={item.href}
@@ -213,22 +222,20 @@ export function PackagesAndPricesSection() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-plum/65">
+                          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-plum">
                             {item.category}
                           </p>
-                          <span className="rounded-full bg-blush px-2.5 py-0.5 text-xs font-semibold text-plum/80">
+                          <span className="rounded-[4px] bg-ivory px-2.5 py-0.5 text-[13px] font-semibold tabular-nums text-plum">
                             0{idx + 1}
                           </span>
                         </div>
                         <h3 className="mt-2.5 font-display text-xl font-medium text-plum">
                           {item.service}
                         </h3>
-                        <p className="mt-2 font-display text-2xl font-semibold text-plum">
-                          {item.price}
-                        </p>
+                        {renderFormattedPrice(item.price)}
                       </div>
-                      <div className="mt-4 border-t border-gold/35 pt-3">
-                        <p className="text-sm leading-relaxed text-plum/85">
+                      <div className="mt-4 border-t border-gold/75 pt-3">
+                        <p className="text-[14px] leading-relaxed text-plum">
                           {item.note}
                         </p>
                       </div>
@@ -260,7 +267,6 @@ export function PackagesAndPricesSection() {
                   }
                 }}
               >
-                {/* Soft edge fade masks so side cards blend gently beside the video on desktop */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-8 bg-gradient-to-r from-ivory to-transparent lg:block"
@@ -317,10 +323,10 @@ export function PackagesAndPricesSection() {
                       >
                         {({ isActive }) => (
                           <div
-                            className={`h-full rounded-3xl border bg-ivory-soft/95 p-5 transition-all duration-300 sm:p-6 ${
+                            className={`h-full rounded-3xl border bg-blush p-5 transition-all duration-300 sm:p-6 ${
                               isActive || isFocused
-                                ? "border-gold shadow-[0_20px_42px_-14px_rgba(42,21,32,0.22),0_6px_18px_-6px_rgba(227,192,141,0.42)]"
-                                : "border-gold/35 opacity-90 shadow-[0_10px_24px_-14px_rgba(42,21,32,0.14)]"
+                                ? "border-mauve shadow-[0_20px_42px_-14px_rgba(75,54,64,0.2)]"
+                                : "border-gold/80 opacity-95 shadow-[0_10px_24px_-14px_rgba(75,54,64,0.12)]"
                             }`}
                           >
                             <Link
@@ -329,14 +335,14 @@ export function PackagesAndPricesSection() {
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2">
-                                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-plum/65">
+                                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-plum">
                                     {item.category}
                                   </p>
                                   <span
-                                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
+                                    className={`rounded-[4px] px-2.5 py-0.5 text-[13px] font-semibold tabular-nums transition-colors ${
                                       isActive
-                                        ? "bg-plum text-gold"
-                                        : "bg-blush text-plum/80"
+                                        ? "bg-mauve text-ivory"
+                                        : "bg-ivory text-plum"
                                     }`}
                                   >
                                     0{item.logicalIndex + 1}
@@ -345,21 +351,15 @@ export function PackagesAndPricesSection() {
                                 <h3 className="mt-2.5 font-display text-xl font-medium text-plum sm:text-2xl">
                                   {item.service}
                                 </h3>
-                                <p className="mt-2.5 font-display text-2xl font-semibold text-plum sm:text-3xl">
-                                  {item.price}
-                                </p>
+                                {renderFormattedPrice(item.price)}
                               </div>
 
-                              <div className="mt-4 border-t border-gold/35 pt-3.5">
-                                <p className="text-sm leading-relaxed text-plum/85">
+                              <div className="mt-4 border-t border-gold/75 pt-3.5">
+                                <p className="text-sm leading-relaxed text-plum">
                                   {item.note}
                                 </p>
-                                <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-plum">
-                                  <span>Explore Service</span>
-                                  <ArrowRight
-                                    className="h-3.5 w-3.5 text-plum"
-                                    aria-hidden="true"
-                                  />
+                                <span className="mt-2.5 inline-block text-[13px] font-semibold text-plum underline decoration-mauve underline-offset-4">
+                                  Explore Service
                                 </span>
                               </div>
                             </Link>
@@ -382,22 +382,22 @@ export function PackagesAndPricesSection() {
           {homeSectionsData.packageThemes.map((pkg) => (
             <div key={pkg.title}>
               <InteractiveLuxuryCard>
-                <div className="relative z-20 flex h-full flex-col justify-between bg-white/90 p-7 backdrop-blur-sm">
+                <div className="relative z-20 flex h-full flex-col justify-between bg-white p-7">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-blush px-3.5 py-1.5 text-sm font-medium text-plum">
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-1.5 rounded-[4px] bg-blush px-3.5 py-1.5 text-[13px] font-semibold text-plum">
+                      <Sparkles className="h-3.5 w-3.5 text-plum" aria-hidden="true" />
                       <span>{pkg.audience}</span>
                     </div>
                     <h3 className="mt-4 font-display text-2xl font-medium text-plum">
                       {pkg.title}
                     </h3>
-                    <p className="mt-3 text-base leading-relaxed text-plum/85">
+                    <p className="mt-3 text-base leading-[1.65] text-plum">
                       {pkg.summary}
                     </p>
-                    <ul className="mt-5 space-y-2.5 border-t border-gold/30 pt-4 text-sm text-plum/85">
+                    <ul className="mt-5 space-y-2.5 border-t border-gold/75 pt-4 text-sm text-plum">
                       {pkg.includes.map((inc) => (
                         <li key={inc} className="flex items-center gap-2.5">
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-gold" />
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-logo-mauve" />
                           <span>{inc}</span>
                         </li>
                       ))}
@@ -407,13 +407,9 @@ export function PackagesAndPricesSection() {
                   <div className="mt-6">
                     <Link
                       href={`/book?service=${encodeURIComponent(pkg.bookValue)}`}
-                      className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-plum px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-ivory transition-colors hover:bg-plum-soft"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[4px] bg-mauve px-6 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-plum-soft"
                     >
-                      <span>Book Consultation</span>
-                      <ArrowRight
-                        className="h-4 w-4 text-gold transition-transform duration-200 md:group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
+                      Book Consultation
                     </Link>
                   </div>
                 </div>

@@ -10,22 +10,22 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <section className="bg-plum py-14 text-ivory sm:py-16">
+      <section className="bg-mauve py-14 text-ivory sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
             Legal
           </p>
-          <h1 className="mt-3 font-display text-4xl font-medium text-ivory">
+          <h1 className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] font-medium leading-[1.08] text-ivory">
             Terms & Conditions
           </h1>
-          <p className="mt-3 text-sm text-ivory/75">
+          <p className="mt-3 text-base text-ivory">
             {siteConfig.fullBrandName} · Bangalore
           </p>
         </div>
       </section>
 
       <section className="bg-ivory py-14 text-plum sm:py-20">
-        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-plum/85 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 text-base leading-[1.65] text-plum sm:px-6 lg:px-8">
           <div>
             <h2 className="font-display text-2xl font-medium text-plum">
               1. Indicative Pricing & Consultations

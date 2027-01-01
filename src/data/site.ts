@@ -6,7 +6,8 @@ export interface NavItem {
 export const siteConfig = {
   brandName: "HEN",
   fullBrandName: "HEN Salon",
-  tagline: "Naturally Enhanced. Professionally Perfected.",
+  descriptor: "HAIR · EYES · NAILS",
+  tagline: "ROOTED IN THAILAND. REFINED FOR INDIA.",
   description:
     "HEN is a hair, eyelash, and nail extension studio in Bangalore offering Remy human hair extensions, eyelash styling, gel nails, permanent makeup, and Korean colour analysis.",
   domain: "https://hensalon.in",

@@ -27,12 +27,12 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "hair",
     serviceName: "Hair",
-    categoryLabel: "Bangalore · Hair, Lashes, Nails & Colour",
+    categoryLabel: "Hair · Extensions",
     headline: "Naturally Enhanced. Professionally Perfected.",
-    headlineLead: "Naturally Enhanced.",
-    accentPhrases: ["professionally perfected", "tailored to your texture"],
+    headlineLead: "Hair, Naturally",
+    accentPhrases: ["Perfected.", "Tailored."],
     description:
-      "Remy human hair extensions, precision cut and colour, Nanoplasty, Keratin, Botox hair treatment, and restorative hair spa.",
+      "Remy human hair extensions, cut and colour, Nanoplasty, Keratin, Botox hair treatment, and calming scalp care.",
     startingPrice: "From ₹249 per strand",
     priceDisclaimer: "Indicative price; final quote after consultation.",
     bookServiceValue: "Hair — Remy Human Hair Extensions (from ₹249/strand)",
@@ -64,12 +64,12 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "hair-patch",
     serviceName: "Hair Patch",
-    categoryLabel: "Custom Non-Surgical Solutions",
+    categoryLabel: "Hair Patch · Custom",
     headline: "Bespoke Hair Patch & Natural Blending.",
-    headlineLead: "Hair Patch, blended",
-    accentPhrases: ["with natural density", "through private consultation"],
+    headlineLead: "Hair Patch,",
+    accentPhrases: ["Blended.", "Measured."],
     description:
-      "Private consultation, custom scalp measurement, breathable natural-density fitting, and precision blending tailored to your hairline.",
+      "Private consultation, custom scalp measurement, breathable natural-density fitting, and temple blending tailored to your hairline.",
     bookServiceValue: "Hair — Hair Patch Consultation",
     detailHref: "/services/hair",
     steps: [
@@ -106,10 +106,10 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "eyelashes",
     serviceName: "Eyelashes",
-    categoryLabel: "Custom Eye Mapping",
+    categoryLabel: "Eyes · Lashes",
     headline: "Featherlight Curl & Natural Fullness.",
-    headlineLead: "Featherlight curl &",
-    accentPhrases: ["natural lash fullness", "mapped to your eye shape"],
+    headlineLead: "Lashes That Frame",
+    accentPhrases: ["Naturally.", "Effortlessly."],
     description:
       "Classic, Hybrid, Volume, and 3D/5D eyelash extensions alongside gentle natural lash lifts mapped to your eye symmetry.",
     startingPrice: "Classic from ₹2,499",
@@ -143,10 +143,10 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "nails",
     serviceName: "Nails",
-    categoryLabel: "Sculpted Length & Gloss",
+    categoryLabel: "Nails · Gel",
     headline: "Mirror-Shine Gel & Refined Nail Art.",
-    headlineLead: "Mirror-shine gel &",
-    accentPhrases: ["sculpted nail artistry", "refined gloss finishes"],
+    headlineLead: "The Finishing",
+    accentPhrases: ["Touch.", "Polish."],
     description:
       "Sculpted nail extensions, flexible gel extensions, chip-resistant gel polish, and delicate minimalist nail art.",
     startingPrice: "Gel polish from ₹799",
@@ -180,10 +180,10 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "pmu",
     serviceName: "Permanent Makeup",
-    categoryLabel: "Brows & Lip Artistry",
+    categoryLabel: "PMU · Artistry",
     headline: "Balanced Brows & Effortless Lip Tone.",
-    headlineLead: "Balanced brows &",
-    accentPhrases: ["effortless daily tone", "golden-ratio symmetry"],
+    headlineLead: "Balanced Brows,",
+    accentPhrases: ["Defined.", "Softened."],
     description:
       "Golden-ratio facial mapping and undertone-matched pigments crafted for soft, natural daily definition.",
     bookServiceValue: "Permanent Makeup",
@@ -215,10 +215,10 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "colour-analysis",
     serviceName: "Korean Colour Analysis",
-    categoryLabel: "Seasonal Palette Consultation",
+    categoryLabel: "Colour · Analysis",
     headline: "Shades Curated for Your Undertone.",
-    headlineLead: "Discover the shades",
-    accentPhrases: ["made for your undertone", "seasonal palette harmony"],
+    headlineLead: "Your Seasonal",
+    accentPhrases: ["Palette.", "Undertone."],
     description:
       "Identify your Spring, Summer, Autumn, or Winter seasonal palette to harmonize hair colour, nails, and makeup.",
     startingPrice: "₹1,999",
@@ -252,10 +252,10 @@ export const heroTransformationJourneys: HeroTransformationService[] = [
   {
     id: "spa",
     serviceName: "Skin & Body",
-    categoryLabel: "Facials, Glass Skin & Spa",
+    categoryLabel: "Skin · Spa",
     headline: "Luminous Skin & Restorative Calm.",
-    headlineLead: "Luminous skin &",
-    accentPhrases: ["restorative studio calm", "Korean glass skin care"],
+    headlineLead: "Luminous Skin,",
+    accentPhrases: ["Restored.", "Refreshed."],
     description:
       "Korean glass skin facials, tailored skincare rituals, and relaxing massage and body care in Bangalore.",
     bookServiceValue:

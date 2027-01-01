@@ -9,7 +9,6 @@ import {
   MapPin,
   Phone,
   RotateCw,
-  ArrowRight,
 } from "lucide-react";
 import { branches, type Branch } from "@/data/branches";
 import {
@@ -75,7 +74,7 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                   WebkitBackfaceVisibility: "hidden",
                 }
           }
-          className={`absolute inset-0 overflow-hidden rounded-3xl border border-gold/40 bg-plum-deep shadow-lg ${
+          className={`absolute inset-0 overflow-hidden rounded-3xl border border-gold bg-plum shadow-lg ${
             shouldReduceMotion && isFlipped
               ? "pointer-events-none hidden"
               : isFlipped
@@ -90,11 +89,11 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-plum-deep via-plum/35 to-plum/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-plum/95 via-plum/40 to-plum/15" />
 
           {/* Top Studio Pill */}
           <div className="absolute top-5 right-5 left-5 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-plum-deep/85 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-ivory/40 bg-mauve/95 px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ivory backdrop-blur-md">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{branch.postalCode}</span>
             </span>
@@ -106,22 +105,22 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                 setPinnedFlip(true);
               }}
               aria-label={`View map, address and booking for ${branch.shortName}`}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-ivory/30 bg-plum-deep/85 px-3.5 text-xs font-medium text-ivory backdrop-blur-md transition-colors hover:border-gold hover:text-gold"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] border border-ivory/50 bg-plum/90 px-3.5 text-[13px] font-semibold text-ivory backdrop-blur-md transition-colors hover:bg-mauve"
             >
-              <RotateCw className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <RotateCw className="h-3.5 w-3.5 text-ivory" aria-hidden="true" />
               <span>{isFinePointer ? "Map & Details" : "Tap for Map"}</span>
             </button>
           </div>
 
           {/* Bottom Studio Title & Quick Link */}
           <div className="absolute right-6 bottom-6 left-6 text-ivory">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
               {branch.hours}
             </p>
             <h3 className="mt-2 font-display text-2xl font-medium text-ivory sm:text-3xl">
               {branch.name}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ivory/85">
+            <p className="mt-2 text-base leading-relaxed text-ivory">
               {branch.address}
             </p>
 
@@ -132,10 +131,9 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                   e.stopPropagation();
                   setPinnedFlip(true);
                 }}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-plum transition-colors hover:bg-gold-bright"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-ivory px-6 text-base font-semibold tracking-[0.02em] text-mauve transition-colors hover:bg-blush hover:text-plum"
               >
-                <span>{isFinePointer ? "Flip for Map & Book" : "Tap for Map & Book"}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                {isFinePointer ? "Flip For Map" : "Tap For Map"}
               </button>
             </div>
           </div>
@@ -153,7 +151,7 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                   transform: "rotateY(180deg)",
                 }
           }
-          className={`absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-gold/55 bg-ivory-soft shadow-xl ${
+          className={`absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-gold bg-ivory shadow-xl ${
             shouldReduceMotion && !isFlipped
               ? "pointer-events-none hidden"
               : !isFlipped
@@ -161,7 +159,7 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                 : "pointer-events-auto"
           }`}
         >
-          <div className="relative h-48 w-full shrink-0 border-b border-plum/10 bg-ivory-muted sm:h-52">
+          <div className="relative h-48 w-full shrink-0 border-b border-logo-mauve/40 bg-blush sm:h-52">
             {isFlipped ? (
               <iframe
                 title={`Map showing ${branch.name}`}
@@ -172,7 +170,7 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                 allowFullScreen
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-xs font-medium uppercase tracking-[0.16em] text-plum/45">
+              <div className="flex h-full w-full items-center justify-center text-[13px] font-semibold uppercase tracking-[0.14em] text-plum">
                 Interactive Studio Map
               </div>
             )}
@@ -195,34 +193,34 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                     setHovered(false);
                   }}
                   aria-label={`Show studio photo for ${branch.shortName}`}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-plum/20 bg-white px-3 text-xs font-semibold text-plum shadow-xs transition-colors hover:bg-plum hover:text-ivory"
+                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[4px] border border-logo-mauve/70 bg-white px-3 text-[13px] font-semibold text-plum transition-colors hover:bg-mauve hover:text-ivory"
                 >
                   <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Photo</span>
                 </button>
               </div>
-              <p className="flex items-start gap-2.5 text-sm text-plum/85">
+              <p className="flex items-start gap-2.5 text-sm text-plum">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-plum/70"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-mauve"
                   aria-hidden="true"
                 />
                 <span>{branch.address}</span>
               </p>
-              <p className="flex items-center gap-2.5 text-sm text-plum/80">
+              <p className="flex items-center gap-2.5 text-sm text-plum">
                 <Clock
-                  className="h-4 w-4 shrink-0 text-plum/70"
+                  className="h-4 w-4 shrink-0 text-mauve"
                   aria-hidden="true"
                 />
                 <span>{branch.hours}</span>
               </p>
-              <p className="flex items-center gap-2.5 text-sm text-plum/80">
+              <p className="flex items-center gap-2.5 text-sm text-plum">
                 <Phone
-                  className="h-4 w-4 shrink-0 text-plum/70"
+                  className="h-4 w-4 shrink-0 text-mauve"
                   aria-hidden="true"
                 />
                 <a
                   href={`tel:+91${branch.phone}`}
-                  className="font-medium hover:underline"
+                  className="font-semibold text-mauve hover:underline"
                 >
                   {branch.phone}
                 </a>
@@ -232,7 +230,7 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href={`/book?branch=${encodeURIComponent(branch.shortName)}`}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-plum px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-plum-soft sm:flex-initial"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-[4px] bg-mauve px-5 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-plum-soft sm:flex-initial"
               >
                 Book This Branch
               </Link>
@@ -240,9 +238,9 @@ function LocationFlipCard({ branch }: { branch: Branch }) {
                 href={branch.mapQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-plum/25 px-4 py-2.5 text-xs font-medium text-plum transition-colors hover:bg-blush/50"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[4px] border border-mauve px-4 text-sm font-semibold text-mauve transition-colors hover:bg-blush hover:text-plum"
               >
-                <span>Open in Maps</span>
+                <span>Open In Maps</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -262,20 +260,21 @@ export function BranchesSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-plum/65">
-            Two Bangalore Locations
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
+            Bangalore Studios
           </p>
           <h2
             id="branches-heading"
-            className="mt-3 font-display text-3xl font-medium tracking-tight text-plum sm:text-4xl"
+            className="mt-3 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum"
           >
-            Visit HEN in Kalyan Nagar or Banashankari
+            Visit HEN in Kalyan Nagar or{" "}
+            <span className="italic text-mauve">Banashankari</span>
           </h2>
-          <p className="mt-3 text-base text-plum/80">
+          <p className="mt-3 text-base leading-[1.65] text-plum">
             Both studios are open Monday to Sunday from 10 am to 8 pm. Call{" "}
             <a
               href="tel:+919620471719"
-              className="font-medium underline decoration-gold underline-offset-4"
+              className="font-semibold text-mauve underline decoration-gold underline-offset-4"
             >
               9620471719
             </a>{" "}

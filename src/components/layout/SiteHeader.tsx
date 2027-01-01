@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, Calendar } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 export function SiteHeader() {
@@ -11,24 +11,28 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-plum/10 bg-ivory/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-logo-mauve/55 bg-ivory/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex items-baseline gap-2.5 text-plum"
+          className="flex shrink-0 items-center gap-3 text-plum"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="font-display text-2xl font-semibold tracking-[0.14em] text-plum">
+          <span className="font-display text-2xl font-medium tracking-[0.14em] text-mauve">
             {siteConfig.brandName}
           </span>
-          <span className="hidden text-[11px] uppercase tracking-[0.2em] text-plum/70 sm:inline">
-            Hair · Eye · Nail
+          <span
+            aria-hidden="true"
+            className="hidden h-4 w-px bg-logo-mauve sm:inline-block"
+          />
+          <span className="hidden whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.16em] text-mauve sm:inline">
+            {siteConfig.descriptor}
           </span>
         </Link>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-7 lg:flex"
         >
           {siteConfig.navigation.map((item) => {
             const isActive =
@@ -40,10 +44,10 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm tracking-wide transition-colors ${
+                className={`text-sm font-medium transition-colors ${
                   isActive
-                    ? "font-medium text-plum underline decoration-gold decoration-2 underline-offset-8"
-                    : "text-plum/75 hover:text-plum"
+                    ? "font-semibold text-mauve underline decoration-mauve decoration-2 underline-offset-8"
+                    : "text-plum hover:text-mauve"
                 }`}
               >
                 {item.label}
@@ -52,20 +56,19 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={siteConfig.phoneHref}
-            className="inline-flex items-center gap-1.5 rounded-full border border-plum/20 px-3.5 py-2 text-xs font-medium tracking-wide text-plum transition-colors hover:border-plum/40 hover:bg-blush/50"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-taupe/45 px-3.5 py-2 text-[13px] font-semibold tracking-wide text-plum transition-colors hover:border-mauve hover:text-mauve"
           >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 text-mauve" aria-hidden="true" />
             <span>{siteConfig.phone}</span>
           </a>
           <Link
             href="/book"
-            className="inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-plum-soft"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-mauve px-6 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-plum-soft"
           >
-            <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span>Book Appointment</span>
+            Book Your Appointment
           </Link>
         </div>
 
@@ -75,7 +78,7 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-plum/15 text-plum transition-colors hover:bg-blush/50 md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-logo-mauve/60 text-plum transition-colors hover:bg-blush lg:hidden"
         >
           {menuOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -88,7 +91,7 @@ export function SiteHeader() {
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-plum/10 bg-ivory px-4 py-5 shadow-lg md:hidden"
+          className="border-t border-logo-mauve/45 bg-ivory px-4 py-5 shadow-lg lg:hidden"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {siteConfig.navigation.map((item) => {
@@ -102,10 +105,10 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`rounded-xl px-3 py-3 text-base transition-colors ${
+                  className={`rounded-[4px] px-3 py-3 text-base font-medium transition-colors ${
                     isActive
-                      ? "bg-plum text-ivory font-medium"
-                      : "text-plum hover:bg-blush/60"
+                      ? "bg-mauve font-semibold text-ivory"
+                      : "text-plum hover:bg-blush"
                   }`}
                 >
                   {item.label}
@@ -114,8 +117,8 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="mt-4 border-t border-plum/10 pt-4">
-            <p className="px-3 text-xs uppercase tracking-[0.18em] text-plum/60">
+          <div className="mt-4 border-t border-logo-mauve/45 pt-4">
+            <p className="px-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
               Service Studios
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2 px-1">
@@ -124,13 +127,13 @@ export function SiteHeader() {
                   key={sub.href}
                   href={sub.href}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg border border-plum/10 bg-ivory-soft px-3 py-2.5 text-xs font-medium text-plum hover:border-gold"
+                  className="rounded-[4px] border border-champagne/70 bg-white px-3 py-2.5 text-[13px] font-semibold text-plum hover:border-mauve hover:text-mauve"
                 >
                   {sub.label}
                 </Link>
               ))}
             </div>
-            <p className="mt-4 px-3 text-xs text-plum/70">{siteConfig.hours}</p>
+            <p className="mt-4 px-3 text-[13px] text-plum">{siteConfig.hours}</p>
           </div>
         </div>
       )}

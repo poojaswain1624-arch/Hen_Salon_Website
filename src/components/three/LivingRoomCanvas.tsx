@@ -138,7 +138,7 @@ function LivingRoomScrollPlane({
   const smoothPointer = useRef(new THREE.Vector2(0, 0));
 
   const fallbackTexture = useMemo(() => {
-    const data = new Uint8Array([247, 236, 228, 255]);
+    const data = new Uint8Array([255, 250, 247, 255]);
     const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
     tex.needsUpdate = true;
     return tex;

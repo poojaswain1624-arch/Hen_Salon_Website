@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, ExternalLink, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import { homeSectionsData } from "@/data/home";
 import { siteConfig } from "@/data/site";
 import {
@@ -71,10 +71,10 @@ function LookbookTiltCard({
       whileHover={allowHoverTilt ? { y: -6, scale: 1.02 } : undefined}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`group relative w-[72vw] max-w-[285px] shrink-0 overflow-hidden rounded-3xl border bg-plum-deep shadow-lg sm:w-[270px] sm:max-w-none lg:w-[295px] ${
+      className={`group relative w-[72vw] max-w-[285px] shrink-0 overflow-hidden rounded-3xl border bg-plum shadow-lg sm:w-[270px] sm:max-w-none lg:w-[295px] ${
         allowHoverTilt
-          ? "border-ivory/20 transition-colors duration-300 hover:border-gold/75"
-          : "border-ivory/15"
+          ? "border-gold/65 transition-colors duration-300 hover:border-ivory"
+          : "border-gold/55"
       }`}
     >
       <button
@@ -94,13 +94,13 @@ function LookbookTiltCard({
               : ""
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/92 via-plum/15 to-plum/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-plum/95 via-plum/20 to-transparent" />
 
         <figcaption
           className="absolute inset-x-4 bottom-4"
           style={allowHoverTilt ? { transform: "translateZ(18px)" } : undefined}
         >
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+          <span className="block text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
             {photo.category}
           </span>
           <span className="mt-1 block font-display text-lg text-ivory">
@@ -139,31 +139,32 @@ export function GallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="overflow-x-clip bg-plum py-12 text-ivory sm:py-16"
+      className="overflow-x-clip border-t border-gold/55 bg-mauve py-12 text-ivory sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-gold/45 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              Studio Lookbook · {siteConfig.socials.instagram.handle}
+            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
+              Studio Lookbook
             </p>
             <h2
               id="gallery-heading"
-              className="mt-3 font-display text-3xl font-medium tracking-tight text-ivory sm:text-4xl"
+              className="mt-3 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-ivory"
             >
-              Real Transformations From Our Bangalore Studios
+              Real Transformations From Our{" "}
+              <span className="italic">Bangalore</span> Studios
             </h2>
-            <p className="mt-3 text-base text-ivory/80">
+            <p className="mt-3 text-base leading-[1.65] text-ivory">
               Original reels and looks from{" "}
               <a
                 href={siteConfig.socials.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-bright"
+                className="font-semibold text-ivory underline decoration-gold underline-offset-4 hover:opacity-90"
               >
                 {siteConfig.socials.instagram.handle}
               </a>{" "}
-              — tap any card to watch the reel inside the studio viewer.
+              — tap any look to open the studio reel viewer.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 self-start">
@@ -171,17 +172,15 @@ export function GallerySection() {
               href={siteConfig.socials.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-plum transition-colors hover:bg-gold-bright"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-ivory px-6 text-base font-semibold tracking-[0.02em] text-mauve transition-colors hover:bg-blush hover:text-plum"
             >
-              <span>Follow {siteConfig.socials.instagram.handle}</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              Follow {siteConfig.socials.instagram.handle}
             </a>
             <Link
               href="/services"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-colors hover:bg-gold hover:text-plum"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-ivory/65 px-6 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-ivory hover:text-mauve"
             >
-              <span>View Services</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              View Services
             </Link>
           </div>
         </div>
@@ -206,7 +205,7 @@ export function GallerySection() {
               {homeSectionsData.gallery.map((photo) => (
                 <figure
                   key={photo.shortcode}
-                  className="overflow-hidden rounded-3xl border border-ivory/15 bg-plum-deep"
+                  className="overflow-hidden rounded-3xl border border-gold/55 bg-plum"
                 >
                   <button
                     type="button"
@@ -221,9 +220,9 @@ export function GallerySection() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                       className="object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/92 via-plum/10 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-plum/95 via-plum/15 to-transparent" />
                     <figcaption className="absolute inset-x-4 bottom-4">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                      <span className="block text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
                         {photo.category}
                       </span>
                       <span className="mt-1 block font-display text-lg text-ivory">
@@ -303,15 +302,15 @@ export function GallerySection() {
           aria-modal="true"
           aria-label={`${activeReel.title} — HEN Salon Instagram Reel`}
           onClick={() => setActiveReel(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-plum-deep/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-plum/85 p-4 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-gold/45 bg-ivory-soft text-plum shadow-2xl"
+            className="relative flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-gold bg-ivory text-plum shadow-2xl"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-plum/10 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-logo-mauve/40 px-5 py-3.5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-plum/65">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
                   {activeReel.category}
                 </p>
                 <h3 className="font-display text-lg font-medium text-plum">
@@ -322,7 +321,7 @@ export function GallerySection() {
                 type="button"
                 onClick={() => setActiveReel(null)}
                 aria-label="Close reel viewer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-plum/20 bg-white text-plum transition-colors hover:bg-plum hover:text-ivory"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-logo-mauve/60 bg-white text-plum transition-colors hover:bg-mauve hover:text-ivory"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -338,12 +337,12 @@ export function GallerySection() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-plum/10 bg-ivory px-5 py-3">
+            <div className="flex items-center justify-between gap-3 border-t border-logo-mauve/40 bg-ivory px-5 py-3">
               <a
                 href={activeReel.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-plum underline decoration-gold underline-offset-4 hover:text-plum-soft"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-mauve underline decoration-gold underline-offset-4 hover:text-plum"
               >
                 <span>Open on Instagram</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -351,7 +350,7 @@ export function GallerySection() {
               <Link
                 href="/book"
                 onClick={() => setActiveReel(null)}
-                className="inline-flex min-h-[38px] items-center rounded-full bg-plum px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ivory hover:bg-plum-soft"
+                className="inline-flex min-h-[40px] items-center rounded-[4px] bg-mauve px-4 py-1.5 text-sm font-semibold text-ivory hover:bg-plum-soft"
               >
                 Book Visit
               </Link>

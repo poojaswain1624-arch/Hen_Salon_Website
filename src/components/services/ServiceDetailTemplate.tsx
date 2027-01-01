@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import type { ServiceCategory } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
@@ -16,45 +16,45 @@ export function ServiceDetailTemplate({
 }) {
   return (
     <>
-      {/* Hero Band — Plum */}
-      <section className="bg-plum py-14 text-ivory sm:py-20">
+      {/* Hero Band — Deep Mauve */}
+      <section className="bg-mauve py-14 text-ivory sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-ivory/70"
+            className="flex items-center gap-1.5 text-[13px] font-medium text-ivory"
           >
-            <Link href="/" className="hover:text-gold">
+            <Link href="/" className="hover:underline">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <Link href="/services" className="hover:text-gold">
+            <Link href="/services" className="hover:underline">
               Services
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="text-gold">{category.shortTitle}</span>
+            <span className="font-semibold">{category.shortTitle}</span>
           </nav>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
                 HEN Service Studio
               </p>
-              <h1 className="mt-3 font-display text-4xl font-medium tracking-tight text-ivory sm:text-5xl">
+              <h1 className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.01em] text-ivory">
                 {category.title}
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
+              <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-ivory sm:text-lg">
                 {category.description}
               </p>
 
               {category.startingPrice && (
-                <div className="mt-6 inline-flex flex-col rounded-2xl border border-gold/30 bg-plum-deep/80 px-5 py-3">
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-ivory/65">
+                <div className="mt-6 inline-flex flex-col rounded-2xl border border-gold/75 bg-plum-soft px-5 py-3.5">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ivory">
                     Indicative Starting Price
                   </span>
-                  <span className="font-display text-2xl font-medium text-gold">
+                  <span className="hen-price mt-1 text-2xl text-ivory">
                     {category.startingPrice}
                   </span>
-                  <span className="mt-0.5 text-xs text-ivory/65">
+                  <span className="mt-1 text-[13px] text-ivory">
                     {category.priceNote}
                   </span>
                 </div>
@@ -63,14 +63,13 @@ export function ServiceDetailTemplate({
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={`/book?service=${encodeURIComponent(bookValue)}`}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gold px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-plum transition-colors hover:bg-gold-bright"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-ivory px-6 text-base font-semibold tracking-[0.02em] text-mauve transition-colors hover:bg-blush hover:text-plum"
                 >
-                  <span>Book {category.shortTitle}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Book Your Appointment
                 </Link>
                 <a
                   href={siteConfig.phoneHref}
-                  className="inline-flex min-h-[48px] items-center rounded-full border border-ivory/30 px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-ivory/65 px-6 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-ivory hover:text-mauve"
                 >
                   Call {siteConfig.phone}
                 </a>
@@ -78,7 +77,7 @@ export function ServiceDetailTemplate({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-gold/25 shadow-2xl">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-gold/75 shadow-2xl">
                 <Image
                   src={category.photo.src}
                   alt={category.photo.alt}
@@ -97,32 +96,38 @@ export function ServiceDetailTemplate({
       <section className="bg-ivory py-16 text-plum sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-plum/65">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
               Treatments Included
             </p>
-            <h2 className="mt-2 font-display text-3xl font-medium text-plum">
+            <h2 className="mt-2 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum">
               {category.tagline}
             </h2>
-            <p className="mt-2 text-sm text-plum/75">{category.priceNote}</p>
+            <p className="mt-2 text-base text-plum">{category.priceNote}</p>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {category.items.map((item) => (
               <div
                 key={item.name}
-                className="flex flex-col justify-between rounded-3xl border border-plum/15 bg-ivory-soft p-6 shadow-sm"
+                className="flex flex-col justify-between rounded-3xl border border-gold/80 bg-white p-6 shadow-sm"
               >
                 <div>
                   <h3 className="font-display text-xl font-medium text-plum">
                     {item.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-plum/80">
+                  <p className="mt-2 text-base leading-[1.6] text-plum">
                     {item.summary}
                   </p>
                 </div>
-                <div className="mt-5 border-t border-plum/10 pt-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-plum">
-                    {item.indicativePrice ?? "Quoted after consultation"}
+                <div className="mt-5 border-t border-gold/65 pt-3">
+                  <p
+                    className={
+                      item.indicativePrice
+                        ? "hen-price text-lg text-mauve"
+                        : "text-[13px] font-semibold uppercase tracking-[0.12em] text-plum"
+                    }
+                  >
+                    {item.indicativePrice ?? "Quoted After Consultation"}
                   </p>
                 </div>
               </div>
@@ -133,26 +138,26 @@ export function ServiceDetailTemplate({
 
       {extraSection}
 
-      {/* Consultation Process & Highlights — Blush */}
+      {/* Consultation Process & Highlights — Petal Tint */}
       <section className="bg-blush py-16 text-plum sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-plum/70">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-plum">
               How Your Session Works
             </p>
-            <h2 className="mt-2 font-display text-3xl font-medium text-plum">
+            <h2 className="mt-2 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum">
               Your Consultation-Led Experience
             </h2>
             <ol className="mt-6 space-y-4">
               {category.consultationSteps.map((step, i) => (
                 <li
                   key={step}
-                  className="flex items-start gap-4 rounded-2xl border border-plum/10 bg-ivory-soft p-4"
+                  className="flex items-start gap-4 rounded-2xl border border-logo-mauve/55 bg-ivory p-4"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-plum text-xs font-semibold text-gold">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-mauve text-[13px] font-semibold tabular-nums text-ivory">
                     0{i + 1}
                   </span>
-                  <p className="pt-1 text-sm leading-relaxed text-plum/85">
+                  <p className="pt-1 text-base leading-relaxed text-plum">
                     {step}
                   </p>
                 </li>
@@ -161,22 +166,22 @@ export function ServiceDetailTemplate({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-plum/15 bg-plum p-8 text-ivory shadow-lg">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-gold/65 bg-mauve p-8 text-ivory shadow-lg">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
                   Studio Highlights
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-medium text-ivory">
+                <h2 className="mt-2 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-ivory">
                   Designed for Natural Finish
                 </h2>
                 <ul className="mt-6 space-y-3">
                   {category.highlights.map((hl) => (
                     <li
                       key={hl}
-                      className="flex items-start gap-3 text-sm text-ivory/85"
+                      className="flex items-start gap-3 text-base text-ivory"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                        className="mt-1 h-4 w-4 shrink-0 text-ivory"
                         aria-hidden="true"
                       />
                       <span>{hl}</span>
@@ -184,13 +189,12 @@ export function ServiceDetailTemplate({
                   ))}
                 </ul>
               </div>
-              <div className="mt-8 border-t border-ivory/15 pt-6">
+              <div className="mt-8 border-t border-gold/55 pt-6">
                 <Link
                   href={`/book?service=${encodeURIComponent(bookValue)}`}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-plum transition-colors hover:bg-gold-bright"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-ivory px-6 text-base font-semibold tracking-[0.02em] text-mauve transition-colors hover:bg-blush hover:text-plum"
                 >
-                  <span>Reserve Your Consultation</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Reserve Your Consultation
                 </Link>
               </div>
             </div>

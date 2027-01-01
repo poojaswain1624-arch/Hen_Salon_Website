@@ -13,7 +13,6 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
 import { heroTransformationJourneys } from "@/data/home";
 import { siteConfig } from "@/data/site";
 
@@ -249,14 +248,14 @@ export function ConnectedExperience() {
             </div>
           )}
 
-          {/* Soft Warm Plaster Left Blend & Vignette (Desktop) */}
+          {/* Soft Warm Ivory Left Blend & Vignette (Desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 hidden bg-[linear-gradient(90deg,#F7ECE4_0%,rgba(247,236,228,0.92)_30%,rgba(247,236,228,0.45)_46%,rgba(247,236,228,0)_60%)] lg:block"
+            className="pointer-events-none absolute inset-0 z-20 hidden bg-[linear-gradient(90deg,#FFFAF7_0%,rgba(255,250,247,0.92)_30%,rgba(255,250,247,0.45)_46%,rgba(255,250,247,0)_60%)] lg:block"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 hidden bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(42,21,32,0.08)_100%)] lg:block"
+            className="pointer-events-none absolute inset-0 z-20 hidden bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(75,54,64,0.08)_100%)] lg:block"
           />
         </div>
 
@@ -278,10 +277,10 @@ export function ConnectedExperience() {
                 className="group flex items-center gap-2.5 py-0.5 focus:outline-none"
               >
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 ${
+                  className={`rounded-[4px] px-2.5 py-0.5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 ${
                     isActive
-                      ? "bg-plum text-gold opacity-100 shadow-sm"
-                      : "bg-ivory-soft/90 text-plum opacity-0 shadow-xs group-hover:opacity-100"
+                      ? "bg-mauve text-ivory opacity-100 shadow-sm"
+                      : "bg-ivory text-plum opacity-0 shadow-xs group-hover:opacity-100"
                   }`}
                 >
                   {svc.serviceName}
@@ -289,8 +288,8 @@ export function ConnectedExperience() {
                 <span
                   className={`block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                     isActive
-                      ? "scale-150 border border-gold bg-plum ring-4 ring-gold/35"
-                      : "bg-plum/30 group-hover:scale-125 group-hover:bg-plum/70"
+                      ? "scale-150 border border-ivory bg-mauve ring-4 ring-logo-mauve/45"
+                      : "bg-plum/30 group-hover:scale-125 group-hover:bg-mauve"
                   }`}
                 />
               </button>
@@ -301,14 +300,14 @@ export function ConnectedExperience() {
         {/* Left Editorial Foreground — Below photo on Mobile/Tablet (never covers image), open negative-space column on Desktop */}
         <div className="pointer-events-none relative z-30 mx-auto w-full max-w-7xl shrink-0 bg-ivory px-4 pt-3 pb-3 sm:px-6 md:pt-5 md:pb-6 lg:flex lg:h-full lg:flex-col lg:justify-center lg:bg-transparent lg:px-8 lg:py-8">
           <div className="pointer-events-auto w-full md:max-w-xl lg:max-w-[46%]">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7D4450] sm:text-xs sm:tracking-[0.22em]">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
               {activeService.categoryLabel}
             </p>
 
-            <h1 className="mt-1 font-display text-[1.45rem] font-medium leading-[1.08] tracking-tight text-plum sm:mt-3 sm:text-4xl lg:text-[3.35rem]">
+            <h1 className="mt-1.5 font-display text-[clamp(2rem,1.4rem+2.5vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.01em] text-plum sm:mt-3">
               <span className="block">{activeService.headlineLead}</span>
               <span
-                className={`inline-block font-display italic text-[#8A4A3A] transition-[opacity,filter,transform] duration-400 ease-in-out ${
+                className={`inline-block font-display font-medium italic text-mauve transition-[opacity,filter,transform] duration-400 ease-in-out ${
                   phraseVisible
                     ? "translate-y-0 opacity-100 blur-0"
                     : "-translate-y-1 opacity-0 blur-[6px]"
@@ -318,35 +317,32 @@ export function ConnectedExperience() {
               </span>
             </h1>
 
-            <p className="mt-1.5 max-w-md text-[13px] leading-snug text-plum/85 sm:mt-4 sm:text-base sm:leading-relaxed">
+            <p className="mt-2 max-w-[65ch] text-base leading-[1.6] text-plum sm:mt-4">
               {activeService.description}
-              {activeService.startingPrice && (
-                <span className="mt-0.5 block font-medium text-plum sm:mt-1">
-                  {activeService.startingPrice}
-                </span>
-              )}
             </p>
 
+            {activeService.startingPrice && (
+              <p className="hen-price mt-1.5 text-2xl text-mauve">
+                {activeService.startingPrice}
+              </p>
+            )}
+
             {/* Primary CTA + Studio Desk Phone Row */}
-            <div className="mt-3 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4">
+            <div className="mt-3.5 flex flex-wrap items-center gap-4 sm:mt-6">
               <Link
                 href={`/book?service=${encodeURIComponent(activeService.bookServiceValue)}`}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-plum px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ivory shadow-md transition-colors hover:bg-[#8A4A3A] sm:min-h-[46px] sm:px-6 sm:py-3 sm:tracking-[0.14em]"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-mauve px-6 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-plum-soft"
               >
-                <span>Book a consultation</span>
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 text-gold"
-                  aria-hidden="true"
-                />
+                Book Your Appointment
               </Link>
 
               <div className="flex flex-col">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-plum/60">
-                  Direct Studio Desk
+                <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-plum">
+                  Direct Desk
                 </span>
                 <a
                   href={siteConfig.phoneHref}
-                  className="text-xs font-semibold text-[#8A4A3A] underline-offset-4 hover:underline sm:text-sm"
+                  className="text-base font-semibold text-mauve underline-offset-4 hover:underline"
                 >
                   {siteConfig.phoneDisplay}
                 </a>
@@ -354,13 +350,13 @@ export function ConnectedExperience() {
             </div>
 
             {/* Secondary Play Action + Detail Link */}
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 sm:mt-5 sm:justify-start sm:gap-4">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 sm:mt-5 sm:justify-start sm:gap-5">
               <button
                 type="button"
                 onClick={scrollToStudioFilm}
-                className="group inline-flex min-h-[36px] items-center gap-2 text-xs font-semibold text-plum transition-colors hover:text-[#8A4A3A] sm:min-h-[40px] sm:gap-2.5"
+                className="group inline-flex min-h-[40px] items-center gap-2.5 text-sm font-semibold text-plum transition-colors hover:text-mauve"
               >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-plum/20 bg-ivory-soft shadow-xs transition-colors group-hover:border-plum group-hover:bg-plum group-hover:text-ivory sm:h-8 sm:w-8">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-champagne bg-white shadow-xs transition-colors group-hover:border-mauve group-hover:bg-mauve group-hover:text-ivory">
                   <svg
                     viewBox="0 0 12 12"
                     fill="currentColor"
@@ -370,14 +366,14 @@ export function ConnectedExperience() {
                     <polygon points="3,2 10,6 3,10" />
                   </svg>
                 </span>
-                <span className="underline decoration-plum/35 underline-offset-4 group-hover:decoration-[#8A4A3A]">
+                <span className="underline decoration-logo-mauve underline-offset-4 group-hover:decoration-mauve">
                   Watch how HEN works
                 </span>
               </button>
 
               <Link
                 href={activeService.detailHref}
-                className="text-xs font-semibold uppercase tracking-[0.12em] text-plum/75 underline decoration-gold underline-offset-4 hover:text-plum sm:tracking-[0.14em]"
+                className="text-sm font-semibold text-mauve underline decoration-champagne underline-offset-4 hover:text-plum"
               >
                 Explore {activeService.serviceName}
               </Link>
@@ -386,18 +382,18 @@ export function ConnectedExperience() {
         </div>
 
         {/* Bottom-Left Subtle Caption (Desktop) */}
-        <p className="pointer-events-none absolute bottom-3 left-8 z-30 hidden text-[11px] font-medium text-plum/70 lg:block">
+        <p className="pointer-events-none absolute bottom-3 left-8 z-30 hidden text-[13px] font-medium text-plum lg:block">
           0{serviceIndex + 1} / 0{totalServices} · {activeService.serviceName} ·{" "}
           {activeStep.title}
         </p>
 
-        {/* Bottom Slow-Motion Scroll Progress Hairline */}
+        {/* Bottom Champagne Scroll Progress Hairline */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-40 hidden h-0.5 bg-plum/10 lg:block"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-40 hidden h-0.5 bg-logo-mauve/35 lg:block"
         >
           <div
-            className="h-full bg-gold transition-[width] duration-150 ease-out"
+            className="h-full bg-mauve transition-[width] duration-150 ease-out"
             style={{ width: `${scrollPct}%` }}
           />
         </div>

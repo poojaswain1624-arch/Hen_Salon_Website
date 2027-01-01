@@ -71,7 +71,7 @@ export function StudioVideoPlayer({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-video w-full overflow-hidden rounded-[2rem] border border-gold/30 bg-plum-deep shadow-2xl"
+      className="relative aspect-video w-full overflow-hidden rounded-[2rem] border border-gold/65 bg-mauve shadow-xl"
     >
       <video
         ref={videoRef}
@@ -86,15 +86,15 @@ export function StudioVideoPlayer({
         className="h-full w-full object-cover"
       />
 
-      {/* Soft cinematic edge gradient */}
+      {/* Soft cinematic edge gradient in Plum Ink */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-plum-deep/85 via-transparent to-plum-deep/20"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-plum/90 via-transparent to-plum/20"
       />
 
       <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5">
         <div className="max-w-xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold sm:text-[11px]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
             Studio Film
           </p>
           <p className="mt-0.5 font-display text-sm text-ivory sm:text-lg">
@@ -106,7 +106,7 @@ export function StudioVideoPlayer({
           type="button"
           onClick={togglePlayback}
           aria-label={shouldPlay ? "Pause studio film" : "Play studio film"}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-plum-deep/80 text-gold backdrop-blur-md transition-colors hover:bg-gold hover:text-plum"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ivory/60 bg-mauve/90 text-ivory backdrop-blur-md transition-colors hover:bg-ivory hover:text-mauve"
         >
           {shouldPlay ? (
             <Pause className="h-4 w-4" aria-hidden="true" />

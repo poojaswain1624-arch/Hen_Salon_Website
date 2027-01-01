@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { serviceCategories, additionalTreatments } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { TiltServiceCard } from "@/components/services/TiltServiceCard";
@@ -15,16 +14,16 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      {/* Hero — Plum */}
-      <section className="bg-plum py-16 text-ivory sm:py-20">
+      {/* Hero — Deep Mauve */}
+      <section className="bg-mauve py-16 text-ivory sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
             Service Directory
           </p>
-          <h1 className="mt-3 font-display text-4xl font-medium tracking-tight text-ivory sm:text-5xl">
+          <h1 className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.01em] text-ivory">
             Hair, Eyelashes, Nails & Colour Artistry
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/85 sm:text-lg">
+          <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-ivory sm:text-lg">
             Every treatment at HEN begins with a personal consultation.{" "}
             {siteConfig.pricingDisclaimer}
           </p>
@@ -33,7 +32,7 @@ export default function ServicesPage() {
               <Link
                 key={cat.id}
                 href={cat.href}
-                className="rounded-full border border-gold/35 bg-plum-soft/60 px-4 py-2 text-xs font-medium tracking-wide text-ivory transition-colors hover:bg-gold hover:text-plum"
+                className="rounded-[4px] border border-ivory/60 bg-plum-soft px-4 py-2 text-[13px] font-semibold tracking-wide text-ivory transition-colors hover:bg-ivory hover:text-mauve"
               >
                 {cat.shortTitle}
               </Link>
@@ -43,12 +42,12 @@ export default function ServicesPage() {
       </section>
 
       {/* Main 5 Studio Cards — Ivory */}
-      <section className="bg-ivory py-16 text-plum sm:py-24">
+      <section className="bg-ivory py-14 text-plum sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {serviceCategories.map((cat) => (
               <TiltServiceCard key={cat.id} className="h-full">
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-plum/15 bg-ivory-soft shadow-sm">
+                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-gold/80 bg-white shadow-sm">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <Image
                       src={cat.photo.src}
@@ -58,7 +57,7 @@ export default function ServicesPage() {
                       className="object-cover"
                     />
                     {cat.startingPrice && (
-                      <span className="absolute bottom-3 left-3 rounded-full bg-plum/90 px-3.5 py-1 text-xs font-medium text-gold backdrop-blur-sm">
+                      <span className="hen-price absolute bottom-3 left-3 rounded-[4px] bg-mauve px-3.5 py-1 text-sm text-ivory shadow-sm">
                         {cat.startingPrice}
                       </span>
                     )}
@@ -69,14 +68,14 @@ export default function ServicesPage() {
                       <h2 className="font-display text-2xl font-medium text-plum">
                         {cat.title}
                       </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-plum/80">
+                      <p className="mt-2 text-base leading-[1.6] text-plum">
                         {cat.description}
                       </p>
                       <ul className="mt-4 flex flex-wrap gap-1.5">
                         {cat.items.slice(0, 5).map((item) => (
                           <li
                             key={item.name}
-                            className="rounded-full border border-plum/12 bg-white px-2.5 py-1 text-[11px] text-plum/80"
+                            className="rounded-[4px] border border-logo-mauve/55 bg-blush px-2.5 py-1 text-[13px] font-medium text-plum"
                           >
                             {item.name}
                           </li>
@@ -84,19 +83,18 @@ export default function ServicesPage() {
                       </ul>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-plum/10 pt-4">
+                    <div className="mt-6 flex items-center justify-between border-t border-gold/65 pt-4">
                       <Link
                         href={cat.href}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-plum hover:underline"
+                        className="text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve hover:underline"
                       >
-                        <span>View Details</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        View Details
                       </Link>
                       <Link
                         href="/book"
-                        className="rounded-full bg-plum px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ivory hover:bg-plum-soft"
+                        className="inline-flex min-h-[42px] items-center rounded-[4px] bg-mauve px-5 text-sm font-semibold text-ivory hover:bg-plum-soft"
                       >
-                        Book
+                        Book Now
                       </Link>
                     </div>
                   </div>
@@ -107,11 +105,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Skin, Facials & Body Treatments — Blush */}
+      {/* Skin, Facials & Body Treatments — Petal Tint */}
       <section className="bg-blush py-16 text-plum sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-plum/15 shadow-lg">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-logo-mauve/60 shadow-lg">
               <Image
                 src={additionalTreatments.photo.src}
                 alt={additionalTreatments.photo.alt}
@@ -123,13 +121,13 @@ export default function ServicesPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-plum/70">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-plum">
               Additional Studio Care
             </p>
-            <h2 className="mt-2 font-display text-3xl font-medium text-plum">
+            <h2 className="mt-2 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum">
               {additionalTreatments.title}
             </h2>
-            <p className="mt-3 text-base text-plum/80">
+            <p className="mt-3 text-base text-plum">
               {additionalTreatments.summary}
             </p>
 
@@ -137,12 +135,12 @@ export default function ServicesPage() {
               {additionalTreatments.items.map((item) => (
                 <div
                   key={item.name}
-                  className="rounded-2xl border border-plum/10 bg-ivory-soft p-5"
+                  className="rounded-2xl border border-logo-mauve/55 bg-ivory p-5"
                 >
                   <h3 className="font-display text-lg font-medium text-plum">
                     {item.name}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-plum/75">
+                  <p className="mt-1.5 text-sm leading-relaxed text-plum">
                     {item.summary}
                   </p>
                 </div>
@@ -154,10 +152,9 @@ export default function ServicesPage() {
                 href={`/book?service=${encodeURIComponent(
                   "Other — Facials / Korean Glass Skin / Massage & Body Treatment"
                 )}`}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-plum px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory hover:bg-plum-soft"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-plum px-6 text-base font-semibold tracking-[0.02em] text-ivory hover:bg-mauve"
               >
-                <span>Book Skin or Body Care</span>
-                <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+                Book Skin Care
               </Link>
             </div>
           </div>

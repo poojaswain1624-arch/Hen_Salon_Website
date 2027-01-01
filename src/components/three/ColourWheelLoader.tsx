@@ -77,8 +77,8 @@ export function ColourWheelLoader() {
   );
 
   return (
-    <div className="relative flex h-72 w-full flex-col overflow-hidden rounded-3xl border border-gold/30 bg-plum-deep sm:h-80">
-      <div className="flex items-center justify-between border-b border-ivory/10 px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-gold">
+    <div className="relative flex h-72 w-full flex-col overflow-hidden rounded-3xl border border-gold bg-mauve sm:h-80">
+      <div className="flex items-center justify-between border-b border-ivory/25 px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
         <span>3D Seasonal Colour Wheel</span>
         <span>For Salon Approval</span>
       </div>

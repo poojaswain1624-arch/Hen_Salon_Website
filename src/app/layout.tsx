@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Jost } from "next/font/google";
+import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { LenisProvider } from "@/components/layout/LenisProvider";
@@ -8,24 +8,26 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 
-const fraunces = Fraunces({
+const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-bodoni",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const jost = Jost({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-jost",
+  variable: "--font-jakarta",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
   title: {
-    default: `${siteConfig.fullBrandName} Bangalore | Hair, Eyelash & Nail Extensions`,
+    default: `${siteConfig.fullBrandName} Bangalore | Hair, Eyes & Nails`,
     template: `%s | ${siteConfig.fullBrandName} Bangalore`,
   },
   description: siteConfig.description,
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2A1520",
+  themeColor: "#9C5F74",
   width: "device-width",
   initialScale: 1,
 };
@@ -58,13 +60,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jost.variable} h-full antialiased`}
+      className={`${bodoniModa.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-plum pb-24 md:pb-0">
         <LocalBusinessJsonLd />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-plum"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[4px] focus:bg-mauve focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
         >
           Skip to main content
         </a>

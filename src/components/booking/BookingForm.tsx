@@ -4,8 +4,6 @@ import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
-  ArrowLeft,
-  ArrowRight,
   CalendarCheck2,
   Check,
   CheckCircle2,
@@ -243,25 +241,25 @@ export function BookingForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-plum/15 bg-ivory-soft p-5 shadow-lg sm:p-8"
+      className="rounded-3xl border border-logo-mauve/55 bg-ivory p-5 shadow-lg sm:p-8"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-plum/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-logo-mauve/40 pb-4">
         <div>
           <h3 className="font-display text-2xl font-medium text-plum">
             Request an Appointment
           </h3>
-          <p className="mt-1 text-xs text-plum/70">
+          <p className="mt-1 text-[13px] text-plum">
             Open {siteConfig.hours} · Final pricing confirmed after studio
             consultation
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-blush px-3 py-1 text-xs font-semibold text-plum">
+          <span className="rounded-[4px] bg-blush px-3 py-1 text-[13px] font-semibold text-plum">
             Step {step} of 3
           </span>
           <CalendarCheck2
-            className="h-5 w-5 text-plum/70"
+            className="h-5 w-5 text-mauve"
             aria-hidden="true"
           />
         </div>
@@ -270,7 +268,7 @@ export function BookingForm({
       {/* 3-Step Progress Bar */}
       <div className="mt-5">
         <div
-          className="h-2 w-full overflow-hidden rounded-full bg-plum/10"
+          className="h-2 w-full overflow-hidden rounded-full bg-blush"
           role="progressbar"
           aria-valuenow={step}
           aria-valuemin={1}
@@ -285,7 +283,7 @@ export function BookingForm({
                 ? "none"
                 : "width 380ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
-            className="h-full rounded-full bg-gradient-to-r from-plum to-gold"
+            className="h-full rounded-full bg-gradient-to-r from-mauve to-logo-mauve"
           />
         </div>
 
@@ -301,18 +299,18 @@ export function BookingForm({
                 type="button"
                 disabled={!canJump}
                 onClick={() => canJump && goToStep(s.id)}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-center text-xs font-medium transition-colors sm:px-3 ${
+                className={`flex items-center justify-center gap-1.5 rounded-[4px] border px-2 py-2 text-center text-[13px] font-semibold transition-colors sm:px-3 ${
                   isActive
-                    ? "border-plum bg-plum text-ivory"
+                    ? "border-mauve bg-mauve text-ivory"
                     : isCompleted
-                      ? "border-gold/60 bg-white text-plum hover:border-plum"
-                      : "cursor-default border-plum/10 bg-white/50 text-plum/50"
+                      ? "border-gold bg-white text-plum hover:border-mauve"
+                      : "cursor-default border-logo-mauve/40 bg-white/60 text-plum/60"
                 }`}
               >
                 {isCompleted ? (
-                  <Check className="h-3.5 w-3.5 shrink-0 text-plum" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-mauve" aria-hidden="true" />
                 ) : (
-                  <span className="font-semibold">0{s.id}</span>
+                  <span>0{s.id}</span>
                 )}
                 <span className="truncate">{s.shortTitle}</span>
               </button>
@@ -351,17 +349,17 @@ export function BookingForm({
                     href={statusMessage.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-plum px-4 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-plum-soft"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] bg-mauve px-4 py-2 text-[13px] font-semibold text-ivory transition-colors hover:bg-plum-soft"
                   >
                     <MessageCircle
-                      className="h-3.5 w-3.5 text-gold"
+                      className="h-3.5 w-3.5 text-ivory"
                       aria-hidden="true"
                     />
                     <span>Send Summary on WhatsApp</span>
                   </a>
                   <a
                     href={siteConfig.phoneHref}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-plum underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-plum underline underline-offset-4"
                   >
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Call {siteConfig.phone}</span>
@@ -402,7 +400,7 @@ export function BookingForm({
                 <div>
                   <label
                     htmlFor="booking-service"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-plum/80"
+                    className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve"
                   >
                     Service *
                   </label>
@@ -415,7 +413,7 @@ export function BookingForm({
                       setForm({ ...form, service: e.target.value });
                     }}
                     aria-invalid={Boolean(errors.service)}
-                    className="mt-2 w-full rounded-xl border border-plum/20 bg-white px-4 py-3.5 text-sm text-plum focus:border-plum focus:outline-none"
+                    className="mt-2 w-full rounded-[4px] border border-logo-mauve/70 bg-white px-4 py-3.5 text-base text-plum focus:border-mauve focus:outline-none"
                   >
                     {bookingServiceOptions.map((option) => (
                       <option key={option} value={option}>
@@ -424,20 +422,20 @@ export function BookingForm({
                     ))}
                   </select>
                   {errors.service && (
-                    <p className="mt-1.5 text-xs text-rose-700">
+                    <p className="mt-1.5 text-[13px] text-rose-700">
                       {errors.service}
                     </p>
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-gold/35 bg-white/80 p-4 text-sm text-plum/85">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-plum/60">
+                <div className="rounded-2xl border border-gold bg-white p-4 text-sm text-plum">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve">
                     Selected Consultation
                   </p>
                   <p className="mt-1 font-display text-lg font-medium text-plum">
                     {form.service}
                   </p>
-                  <p className="mt-1 text-xs text-plum/70">
+                  <p className="mt-1 text-[13px] text-plum">
                     Next step: choose your Bangalore studio branch, preferred
                     date, and time slot.
                   </p>
@@ -450,7 +448,7 @@ export function BookingForm({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="booking-branch"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-plum/80"
+                    className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve"
                   >
                     Bangalore Branch *
                   </label>
@@ -463,7 +461,7 @@ export function BookingForm({
                       setForm({ ...form, branch: e.target.value });
                     }}
                     aria-invalid={Boolean(errors.branch)}
-                    className="mt-2 w-full rounded-xl border border-plum/20 bg-white px-4 py-3 text-sm text-plum focus:border-plum focus:outline-none"
+                    className="mt-2 w-full rounded-[4px] border border-logo-mauve/70 bg-white px-4 py-3 text-base text-plum focus:border-mauve focus:outline-none"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.shortName}>
@@ -472,7 +470,7 @@ export function BookingForm({
                     ))}
                   </select>
                   {errors.branch && (
-                    <p className="mt-1.5 text-xs text-rose-700">
+                    <p className="mt-1.5 text-[13px] text-rose-700">
                       {errors.branch}
                     </p>
                   )}
@@ -481,7 +479,7 @@ export function BookingForm({
                 <div>
                   <label
                     htmlFor="booking-date"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-plum/80"
+                    className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve"
                   >
                     Preferred Date *
                   </label>
@@ -497,10 +495,10 @@ export function BookingForm({
                       setForm({ ...form, date: e.target.value });
                     }}
                     aria-invalid={Boolean(errors.date)}
-                    className="mt-2 w-full rounded-xl border border-plum/20 bg-white px-4 py-3 text-sm text-plum focus:border-plum focus:outline-none"
+                    className="mt-2 w-full rounded-[4px] border border-logo-mauve/70 bg-white px-4 py-3 text-base text-plum focus:border-mauve focus:outline-none"
                   />
                   {errors.date && (
-                    <p className="mt-1.5 text-xs text-rose-700">
+                    <p className="mt-1.5 text-[13px] text-rose-700">
                       {errors.date}
                     </p>
                   )}
@@ -509,7 +507,7 @@ export function BookingForm({
                 <div>
                   <label
                     htmlFor="booking-time"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-plum/80"
+                    className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve"
                   >
                     Preferred Time *
                   </label>
@@ -522,7 +520,7 @@ export function BookingForm({
                       setForm({ ...form, time: e.target.value });
                     }}
                     aria-invalid={Boolean(errors.time)}
-                    className="mt-2 w-full rounded-xl border border-plum/20 bg-white px-4 py-3 text-sm text-plum focus:border-plum focus:outline-none"
+                    className="mt-2 w-full rounded-[4px] border border-logo-mauve/70 bg-white px-4 py-3 text-base text-plum focus:border-mauve focus:outline-none"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
@@ -531,7 +529,7 @@ export function BookingForm({
                     ))}
                   </select>
                   {errors.time && (
-                    <p className="mt-1.5 text-xs text-rose-700">
+                    <p className="mt-1.5 text-[13px] text-rose-700">
                       {errors.time}
                     </p>
                   )}
@@ -541,14 +539,14 @@ export function BookingForm({
 
             {step === 3 && (
               <div className="space-y-5">
-                <div className="rounded-2xl border border-gold/35 bg-white/80 p-4 text-xs text-plum/80">
-                  <p className="font-semibold uppercase tracking-[0.14em] text-plum/60">
+                <div className="rounded-2xl border border-gold bg-white p-4 text-sm text-plum">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve">
                     Appointment Summary
                   </p>
-                  <p className="mt-1 text-sm font-medium text-plum">
+                  <p className="mt-1 font-medium text-plum">
                     {form.service} · {form.branch}
                   </p>
-                  <p className="mt-0.5">
+                  <p className="mt-0.5 text-[13px]">
                     {activeDate} at {form.time}
                   </p>
                 </div>
@@ -557,7 +555,7 @@ export function BookingForm({
                   <div>
                     <label
                       htmlFor="booking-name"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-plum/80"
+                      className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve"
                     >
                       Full Name *
                     </label>
@@ -574,10 +572,10 @@ export function BookingForm({
                       }}
                       placeholder="Your full name"
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-2 w-full rounded-xl border border-plum/20 bg-white px-4 py-3 text-sm text-plum placeholder:text-plum/40 focus:border-plum focus:outline-none"
+                      className="mt-2 w-full rounded-[4px] border border-logo-mauve/70 bg-white px-4 py-3 text-base text-plum placeholder:text-plum/45 focus:border-mauve focus:outline-none"
                     />
                     {errors.name && (
-                      <p className="mt-1.5 text-xs text-rose-700">
+                      <p className="mt-1.5 text-[13px] text-rose-700">
                         {errors.name}
                       </p>
                     )}
@@ -586,7 +584,7 @@ export function BookingForm({
                   <div>
                     <label
                       htmlFor="booking-phone"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-plum/80"
+                      className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve"
                     >
                       Phone Number *
                     </label>
@@ -603,10 +601,10 @@ export function BookingForm({
                       }}
                       placeholder="e.g. 98765 43210"
                       aria-invalid={Boolean(errors.phone)}
-                      className="mt-2 w-full rounded-xl border border-plum/20 bg-white px-4 py-3 text-sm text-plum placeholder:text-plum/40 focus:border-plum focus:outline-none"
+                      className="mt-2 w-full rounded-[4px] border border-logo-mauve/70 bg-white px-4 py-3 text-base text-plum placeholder:text-plum/45 focus:border-mauve focus:outline-none"
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 text-xs text-rose-700">
+                      <p className="mt-1.5 text-[13px] text-rose-700">
                         {errors.phone}
                       </p>
                     )}
@@ -619,16 +617,15 @@ export function BookingForm({
       </div>
 
       {/* Step Controls & Direct WhatsApp */}
-      <div className="mt-7 flex flex-col gap-3 border-t border-plum/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-7 flex flex-col gap-3 border-t border-logo-mauve/40 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           {step > 1 && (
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-plum/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-plum transition-colors hover:bg-blush/50"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-logo-mauve bg-white px-5 text-base font-semibold text-plum transition-colors hover:bg-blush"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Back</span>
+              Back
             </button>
           )}
 
@@ -636,18 +633,17 @@ export function BookingForm({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-plum px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-plum-soft sm:flex-initial"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-[4px] bg-mauve px-7 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-plum-soft sm:flex-initial"
             >
-              <span>Continue</span>
-              <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+              Continue Booking
             </button>
           ) : (
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-plum px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-plum-soft disabled:opacity-60 sm:flex-initial"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-[4px] bg-mauve px-7 text-base font-semibold tracking-[0.02em] text-ivory transition-colors hover:bg-plum-soft disabled:opacity-60 sm:flex-initial"
             >
-              {submitting ? "Sending Request..." : "Confirm Appointment Request"}
+              {submitting ? "Sending Request..." : "Book Your Appointment"}
             </button>
           )}
         </div>
@@ -656,9 +652,9 @@ export function BookingForm({
           href={siteConfig.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-plum/20 bg-white px-5 py-2.5 text-xs font-medium text-plum transition-colors hover:border-plum/40 hover:bg-blush/40"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] border border-mauve/40 bg-white px-5 py-2.5 text-[13px] font-semibold text-mauve transition-colors hover:border-mauve hover:bg-blush"
         >
-          <MessageCircle className="h-4 w-4 text-plum" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>WhatsApp {siteConfig.whatsappNumber}</span>
         </a>
       </div>

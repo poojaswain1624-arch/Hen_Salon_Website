@@ -12,15 +12,15 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-plum py-16 text-ivory sm:py-20">
+      <section className="bg-mauve py-16 text-ivory sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
             Get In Touch
           </p>
-          <h1 className="mt-3 font-display text-4xl font-medium tracking-tight text-ivory sm:text-5xl">
+          <h1 className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.01em] text-ivory">
             Contact HEN Salon Bangalore
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/85">
+          <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-ivory">
             Reach our Kalyan Nagar or Banashankari studio teams seven days a
             week for consultations, service guidance, or appointment bookings.
           </p>
@@ -28,13 +28,13 @@ export default function ContactPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <a
               href={siteConfig.phoneHref}
-              className="rounded-2xl border border-ivory/15 bg-plum-deep/80 p-5 transition-colors hover:border-gold"
+              className="rounded-2xl border border-gold/65 bg-plum-soft p-5 transition-colors hover:border-ivory"
             >
-              <Phone className="h-5 w-5 text-gold" aria-hidden="true" />
-              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-ivory/65">
+              <Phone className="h-5 w-5 text-ivory" aria-hidden="true" />
+              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
                 Phone
               </p>
-              <p className="mt-1 font-display text-xl text-ivory">
+              <p className="mt-1 font-sans text-xl font-bold tabular-nums text-ivory">
                 {siteConfig.phone}
               </p>
             </a>
@@ -43,23 +43,23 @@ export default function ContactPage() {
               href={siteConfig.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-2xl border border-ivory/15 bg-plum-deep/80 p-5 transition-colors hover:border-gold"
+              className="rounded-2xl border border-gold/65 bg-plum-soft p-5 transition-colors hover:border-ivory"
             >
-              <MessageCircle className="h-5 w-5 text-gold" aria-hidden="true" />
-              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-ivory/65">
+              <MessageCircle className="h-5 w-5 text-ivory" aria-hidden="true" />
+              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
                 WhatsApp
               </p>
-              <p className="mt-1 font-display text-xl text-ivory">
+              <p className="mt-1 font-sans text-xl font-bold tabular-nums text-ivory">
                 {siteConfig.whatsappNumber}
               </p>
             </a>
 
             <a
               href={`mailto:${siteConfig.email}`}
-              className="rounded-2xl border border-ivory/15 bg-plum-deep/80 p-5 transition-colors hover:border-gold"
+              className="rounded-2xl border border-gold/65 bg-plum-soft p-5 transition-colors hover:border-ivory"
             >
-              <Mail className="h-5 w-5 text-gold" aria-hidden="true" />
-              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-ivory/65">
+              <Mail className="h-5 w-5 text-ivory" aria-hidden="true" />
+              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
                 Email
               </p>
               <p className="mt-1 text-base font-medium text-ivory break-all">
@@ -67,9 +67,9 @@ export default function ContactPage() {
               </p>
             </a>
 
-            <div className="rounded-2xl border border-ivory/15 bg-plum-deep/80 p-5">
-              <Clock className="h-5 w-5 text-gold" aria-hidden="true" />
-              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-ivory/65">
+            <div className="rounded-2xl border border-gold/65 bg-plum-soft p-5">
+              <Clock className="h-5 w-5 text-ivory" aria-hidden="true" />
+              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory">
                 Hours
               </p>
               <p className="mt-1 text-sm font-medium text-ivory">
@@ -78,12 +78,12 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-4 text-xs text-ivory/80">
+          <div className="mt-6 flex flex-wrap gap-4 text-[13px] font-medium text-ivory">
             <a
               href={siteConfig.socials.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-gold underline-offset-4 hover:text-gold"
+              className="underline decoration-gold underline-offset-4 hover:opacity-90"
             >
               Instagram: {siteConfig.socials.instagram.handle}
             </a>
@@ -91,7 +91,7 @@ export default function ContactPage() {
               href={siteConfig.socials.youtube.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-gold underline-offset-4 hover:text-gold"
+              className="underline decoration-gold underline-offset-4 hover:opacity-90"
             >
               YouTube: {siteConfig.socials.youtube.handle}
             </a>

@@ -1,36 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --hen-plum: #2a1520;
-  --hen-plum-deep: #1d0d15;
-  --hen-plum-soft: #3f2131;
-  --hen-ivory: #f7ece4;
-  --hen-ivory-soft: #fbf5f0;
-  --hen-ivory-muted: #e9d7cb;
-  --hen-gold: #e3c08d;
-  --hen-gold-bright: #f0d6ad;
-  --hen-blush: #eed8d5;
-  --hen-blush-deep: #c99e9a;
+  --hen-ivory: #FFFAF7;
+  --hen-petal: #F4E4EA;
+  --hen-logo-mauve: #D9A5B7;
+  --hen-deep-mauve: #9C5F74;
+  --hen-taupe: #8A7A76;
+  --hen-champagne: #D8C3A5;
+  --hen-plum-ink: #4B3640;
+
+  --hen-font-display: var(--font-bodoni), Georgia, serif;
+  --hen-font-text: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
+
+  --hen-h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --hen-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --hen-lead: 1.125rem;
+  --hen-body: 1rem;
+  --hen-label: 0.8125rem;
+  --hen-price: 1.5rem;
+  --hen-small: 0.8125rem;
 }
 
 @theme inline {
-  --color-plum: var(--hen-plum);
-  --color-plum-deep: var(--hen-plum-deep);
-  --color-plum-soft: var(--hen-plum-soft);
   --color-ivory: var(--hen-ivory);
-  --color-ivory-soft: var(--hen-ivory-soft);
-  --color-ivory-muted: var(--hen-ivory-muted);
-  --color-gold: var(--hen-gold);
-  --color-gold-bright: var(--hen-gold-bright);
-  --color-blush: var(--hen-blush);
-  --color-blush-deep: var(--hen-blush-deep);
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jost), system-ui, -apple-system, sans-serif;
+  --color-ivory-soft: #FFFFFF;
+  --color-ivory-muted: var(--hen-petal);
+  --color-blush: var(--hen-petal);
+  --color-blush-deep: var(--hen-logo-mauve);
+  --color-plum: var(--hen-plum-ink);
+  --color-plum-deep: var(--hen-deep-mauve);
+  --color-plum-soft: #824B5E;
+  --color-mauve: var(--hen-deep-mauve);
+  --color-logo-mauve: var(--hen-logo-mauve);
+  --color-taupe: var(--hen-taupe);
+  --color-gold: var(--hen-champagne);
+  --color-gold-bright: #E6D4BA;
+  --font-display: var(--hen-font-display);
+  --font-sans: var(--hen-font-text);
 }
 
 html {
   background-color: var(--hen-ivory);
-  color: var(--hen-plum);
+  color: var(--hen-plum-ink);
   scroll-behavior: smooth;
 }
 
@@ -42,24 +53,50 @@ html {
 
 body {
   background-color: var(--hen-ivory);
-  color: var(--hen-plum);
-  font-family: var(--font-sans);
+  color: var(--hen-plum-ink);
+  font-family: var(--hen-font-text);
+  font-size: var(--hen-body);
+  line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2 {
+  font-family: var(--hen-font-display);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
 ::selection {
-  background-color: var(--hen-gold);
-  color: var(--hen-plum);
+  background-color: var(--hen-deep-mauve);
+  color: var(--hen-ivory);
 }
 
 :focus-visible {
-  outline: 2px solid var(--hen-gold);
+  outline: 2px solid var(--hen-deep-mauve);
   outline-offset: 2px;
 }
 
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--hen-font-display);
+  font-optical-sizing: auto;
+}
+
+.hen-price {
+  font-family: var(--hen-font-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hen-label {
+  font-family: var(--hen-font-text);
+  font-weight: 600;
+  font-size: var(--hen-label);
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 @keyframes hen-marquee-left {

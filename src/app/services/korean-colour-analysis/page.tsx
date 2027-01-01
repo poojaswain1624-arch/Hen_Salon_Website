@@ -38,19 +38,19 @@ const SEASON_DETAILS = [
 
 export default function KoreanColourAnalysisPage() {
   const wheelBand = (
-    <section className="bg-plum py-16 text-ivory sm:py-20">
+    <section className="bg-blush py-16 text-plum sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <ColourWheelLoader />
         </div>
         <div className="lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-plum">
             Seasonal Palette Guide · Marked For Salon Approval
           </p>
-          <h2 className="mt-2 font-display text-3xl font-medium text-ivory sm:text-4xl">
+          <h2 className="mt-2 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum">
             Four Seasonal Tonal Families
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ivory/80">
+          <p className="mt-3 text-base leading-[1.65] text-plum">
             Explore how warm, cool, muted, and vivid palettes correspond to your
             natural complexion. Seasonal swatches shown here are preview guides
             marked for salon approval.
@@ -59,13 +59,13 @@ export default function KoreanColourAnalysisPage() {
             {SEASON_DETAILS.map((season) => (
               <div
                 key={season.name}
-                className="rounded-2xl border border-ivory/15 bg-plum-deep/80 p-4"
+                className="rounded-2xl border border-logo-mauve/55 bg-ivory p-4"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-lg text-ivory">
+                  <h3 className="font-display text-lg text-plum">
                     {season.name}
                   </h3>
-                  <span className="text-[11px] uppercase tracking-wider text-gold">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve">
                     {season.tone}
                   </span>
                 </div>
@@ -73,7 +73,7 @@ export default function KoreanColourAnalysisPage() {
                   {season.swatches.map((hex) => (
                     <span
                       key={hex}
-                      className="h-7 w-7 rounded-full border border-ivory/25"
+                      className="h-7 w-7 rounded-full border border-plum/25"
                       style={{ backgroundColor: hex }}
                       aria-label={`${season.name} palette swatch ${hex}`}
                     />
