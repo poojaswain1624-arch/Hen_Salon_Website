@@ -24,8 +24,7 @@ export default function ServicesPage() {
             Hair, Eyelashes, Nails & Colour Artistry
           </h1>
           <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-ivory sm:text-lg">
-            Every treatment at HEN begins with a personal consultation.{" "}
-            {siteConfig.pricingDisclaimer}
+            {siteConfig.consultationNote}
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
             {serviceCategories.map((cat) => (
@@ -56,11 +55,6 @@ export default function ServicesPage() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover"
                     />
-                    {cat.startingPrice && (
-                      <span className="hen-price absolute bottom-3 left-3 rounded-[4px] bg-mauve px-3.5 py-1 text-sm text-ivory shadow-sm">
-                        {cat.startingPrice}
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6">

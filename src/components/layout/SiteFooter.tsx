@@ -187,7 +187,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-gold/55 pt-6 text-[13px] text-ivory sm:flex-row sm:items-center">
-          <p>{siteConfig.pricingDisclaimer}</p>
+          <p>{siteConfig.consultationNote}</p>
           <div className="flex items-center gap-5">
             {siteConfig.legalNavigation.map((item) => (
               <Link

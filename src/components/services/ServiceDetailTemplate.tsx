@@ -46,20 +46,6 @@ export function ServiceDetailTemplate({
                 {category.description}
               </p>
 
-              {category.startingPrice && (
-                <div className="mt-6 inline-flex flex-col rounded-2xl border border-gold/75 bg-plum-soft px-5 py-3.5">
-                  <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ivory">
-                    Indicative Starting Price
-                  </span>
-                  <span className="hen-price mt-1 text-2xl text-ivory">
-                    {category.startingPrice}
-                  </span>
-                  <span className="mt-1 text-[13px] text-ivory">
-                    {category.priceNote}
-                  </span>
-                </div>
-              )}
-
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={`/book?service=${encodeURIComponent(bookValue)}`}
@@ -102,7 +88,7 @@ export function ServiceDetailTemplate({
             <h2 className="mt-2 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum">
               {category.tagline}
             </h2>
-            <p className="mt-2 text-base text-plum">{category.priceNote}</p>
+            <p className="mt-2 text-base text-plum">{category.consultationNote}</p>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -120,14 +106,8 @@ export function ServiceDetailTemplate({
                   </p>
                 </div>
                 <div className="mt-5 border-t border-gold/65 pt-3">
-                  <p
-                    className={
-                      item.indicativePrice
-                        ? "hen-price text-lg text-mauve"
-                        : "text-[13px] font-semibold uppercase tracking-[0.12em] text-plum"
-                    }
-                  >
-                    {item.indicativePrice ?? "Quoted After Consultation"}
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-mauve">
+                    Tailored In Consultation
                   </p>
                 </div>
               </div>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Component,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -97,6 +98,8 @@ export function ConnectedExperience() {
   const [scrollPct, setScrollPct] = useState(0);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [phraseVisible, setPhraseVisible] = useState(true);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const handleCanvasReady = useCallback(() => setCanvasReady(true), []);
 
   const canRenderWebGL = useSyncExternalStore(
     subscribeMedia,
@@ -224,14 +227,20 @@ export function ConnectedExperience() {
       <div className="sticky top-16 flex h-[calc(100dvh-8rem)] min-h-[480px] w-full flex-col overflow-hidden bg-ivory md:h-[calc(100dvh-4rem)] lg:block lg:min-h-[620px]">
         {/* Full-Bleed 2.5D Salon Background (Desktop) / Uncovered Top Visual (Mobile & Tablet) */}
         <div className="relative min-h-[200px] w-full flex-1 overflow-hidden bg-ivory lg:absolute lg:inset-0 lg:h-full lg:flex-none">
-          <div aria-hidden={canRenderWebGL} className="absolute inset-0">
+          <div
+            aria-hidden={canRenderWebGL}
+            className={`absolute inset-0 transition-opacity duration-300 ${
+              canRenderWebGL && canvasReady ? "opacity-0" : "opacity-100"
+            }`}
+          >
             <Image
               src={activeStep.image}
               alt={activeStep.alt}
               fill
               priority
+              quality={95}
               sizes="100vw"
-              className="scale-[1.04] object-cover object-[76%_24%] lg:scale-[1.03] lg:object-center"
+              className="object-cover object-[76%_24%] lg:object-center"
             />
           </div>
 
@@ -243,19 +252,16 @@ export function ConnectedExperience() {
                   targetFrameRef={targetFrameRef}
                   pointerRef={pointerRef}
                   isMobile={isMobile}
+                  onReady={handleCanvasReady}
                 />
               </RoomErrorBoundary>
             </div>
           )}
 
-          {/* Soft Warm Ivory Left Blend & Vignette (Desktop) */}
+          {/* Crisp Left Ivory Negative-Space Transition — Leaves Studio Subject 100% Untouched */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 hidden bg-[linear-gradient(90deg,#FFFAF7_0%,rgba(255,250,247,0.92)_30%,rgba(255,250,247,0.45)_46%,rgba(255,250,247,0)_60%)] lg:block"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 hidden bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(75,54,64,0.08)_100%)] lg:block"
+            className="pointer-events-none absolute inset-0 z-20 hidden bg-[linear-gradient(90deg,#FFFAF7_0%,rgba(255,250,247,0.92)_28%,rgba(255,250,247,0.38)_42%,rgba(255,250,247,0)_52%)] lg:block"
           />
         </div>
 
@@ -320,12 +326,6 @@ export function ConnectedExperience() {
             <p className="mt-2 max-w-[65ch] text-base leading-[1.6] text-plum sm:mt-4">
               {activeService.description}
             </p>
-
-            {activeService.startingPrice && (
-              <p className="hen-price mt-1.5 text-2xl text-mauve">
-                {activeService.startingPrice}
-              </p>
-            )}
 
             {/* Primary CTA + Studio Desk Phone Row */}
             <div className="mt-3.5 flex flex-wrap items-center gap-4 sm:mt-6">

@@ -101,27 +101,14 @@ function InteractiveLuxuryCard({
   );
 }
 
-const PRICING_ITEMS = homeSectionsData.indicativePricing;
-const COVERFLOW_SLIDES = [...PRICING_ITEMS, ...PRICING_ITEMS].map(
+const FEATURED_TREATMENTS = homeSectionsData.featuredTreatments;
+const COVERFLOW_SLIDES = [...FEATURED_TREATMENTS, ...FEATURED_TREATMENTS].map(
   (item, idx) => ({
     ...item,
     slideKey: `${item.service}-${idx}`,
-    logicalIndex: idx % PRICING_ITEMS.length,
+    logicalIndex: idx % FEATURED_TREATMENTS.length,
   })
 );
-
-function renderFormattedPrice(priceText: string) {
-  const hasFrom = priceText.toLowerCase().startsWith("from ");
-  const numericPart = hasFrom ? priceText.slice(5) : priceText;
-  return (
-    <p className="hen-price mt-2.5 flex items-baseline gap-1.5 text-2xl text-mauve sm:text-[1.75rem]">
-      {hasFrom && (
-        <span className="font-sans text-sm font-medium text-plum">From</span>
-      )}
-      <span>{numericPart}</span>
-    </p>
-  );
-}
 
 export function PackagesAndPricesSection() {
   const isClient = useIsClient();
@@ -178,17 +165,17 @@ export function PackagesAndPricesSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-mauve">
-              Indicative Pricing
+              Signature Services
             </p>
             <h2
               id="packages-heading"
               className="mt-3 font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum"
             >
-              Transparent Starting Prices & Tailored{" "}
+              Consultation-Led Craft & Tailored{" "}
               <span className="italic text-mauve">Combinations</span>
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-plum">
-              {siteConfig.pricingDisclaimer}
+              {siteConfig.consultationNote}
             </p>
           </div>
 
@@ -211,7 +198,7 @@ export function PackagesAndPricesSection() {
           <div className="min-w-0 lg:col-span-6">
             {!isClient ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {PRICING_ITEMS.map((item, idx) => (
+                {FEATURED_TREATMENTS.map((item, idx) => (
                   <div
                     key={item.service}
                     className="rounded-3xl border border-gold/80 bg-blush p-5 shadow-sm"
@@ -232,7 +219,9 @@ export function PackagesAndPricesSection() {
                         <h3 className="mt-2.5 font-display text-xl font-medium text-plum">
                           {item.service}
                         </h3>
-                        {renderFormattedPrice(item.price)}
+                        <p className="mt-2 text-sm font-semibold text-mauve">
+                          {item.highlight}
+                        </p>
                       </div>
                       <div className="mt-4 border-t border-gold/75 pt-3">
                         <p className="text-[14px] leading-relaxed text-plum">
@@ -298,15 +287,15 @@ export function PackagesAndPricesSection() {
                   }
                   keyboard={{ enabled: true }}
                   a11y={{
-                    prevSlideMessage: "Previous starting price",
-                    nextSlideMessage: "Next starting price",
+                    prevSlideMessage: "Previous signature service",
+                    nextSlideMessage: "Next signature service",
                   }}
                   onSwiper={(swiper) => {
                     swiperRef.current = swiper;
                   }}
                   onSlideChange={(swiper) => {
                     setActiveLogicalIndex(
-                      swiper.realIndex % PRICING_ITEMS.length
+                      swiper.realIndex % FEATURED_TREATMENTS.length
                     );
                   }}
                   className="py-3"
@@ -351,7 +340,9 @@ export function PackagesAndPricesSection() {
                                 <h3 className="mt-2.5 font-display text-xl font-medium text-plum sm:text-2xl">
                                   {item.service}
                                 </h3>
-                                {renderFormattedPrice(item.price)}
+                                <p className="mt-2 text-sm font-semibold text-mauve">
+                                  {item.highlight}
+                                </p>
                               </div>
 
                               <div className="mt-4 border-t border-gold/75 pt-3.5">

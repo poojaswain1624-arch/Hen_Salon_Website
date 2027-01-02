@@ -7,14 +7,14 @@ const category = serviceCategories.find((c) => c.slug === "nails")!;
 export const metadata: Metadata = {
   title: "Nail Extensions, Gel Polish & Nail Art",
   description:
-    "Gel polish from ₹799, sculpted nail extensions, gel extensions, and custom nail art at HEN Salon Bangalore.",
+    "Gel polish, sculpted nail extensions, gel extensions, and custom nail art at HEN Salon Bangalore.",
 };
 
 export default function NailsServicePage() {
   return (
     <ServiceDetailTemplate
       category={category}
-      bookValue="Nails — Gel Polish (from ₹799)"
+      bookValue="Nails — Gel Polish"
     />
   );
 }

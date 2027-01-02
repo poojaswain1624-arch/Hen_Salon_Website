@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and Conditions for appointments, consultation-based pricing, and website use at HEN Salon Bangalore.",
+    "Terms and Conditions for appointments, studio consultations, and website use at HEN Salon Bangalore.",
 };
 
 export default function TermsPage() {
@@ -28,10 +28,10 @@ export default function TermsPage() {
         <div className="mx-auto max-w-4xl space-y-8 px-4 text-base leading-[1.65] text-plum sm:px-6 lg:px-8">
           <div>
             <h2 className="font-display text-2xl font-medium text-plum">
-              1. Indicative Pricing & Consultations
+              1. Consultations & Tailored Service Scope
             </h2>
             <p className="mt-2">
-              {siteConfig.pricingDisclaimer} Services such as Remy human hair
+              {siteConfig.consultationNote} Services such as Remy human hair
               extensions, eyelash extensions, nail extensions, permanent makeup,
               and skin treatments depend on individual assessment, strand or set
               requirements, and suitability checked in person.

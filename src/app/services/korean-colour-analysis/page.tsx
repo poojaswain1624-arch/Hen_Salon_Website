@@ -8,9 +8,9 @@ const category = serviceCategories.find(
 )!;
 
 export const metadata: Metadata = {
-  title: "Korean Colour Analysis (₹1,999)",
+  title: "Korean Colour Analysis",
   description:
-    "Korean Colour Analysis in Bangalore (₹1,999). Discover your Spring, Summer, Autumn, or Winter seasonal palette for hair, nails, and makeup.",
+    "Korean Colour Analysis in Bangalore. Discover your Spring, Summer, Autumn, or Winter seasonal palette for hair, nails, and makeup.",
 };
 
 const SEASON_DETAILS = [
@@ -90,7 +90,7 @@ export default function KoreanColourAnalysisPage() {
   return (
     <ServiceDetailTemplate
       category={category}
-      bookValue="Korean Colour Analysis (₹1,999)"
+      bookValue="Korean Colour Analysis"
       extraSection={wheelBand}
     />
   );

@@ -3,7 +3,6 @@ import { stockPhotos, type StockPhoto } from "./stockPhotos";
 export interface ServiceItem {
   name: string;
   summary: string;
-  indicativePrice?: string;
 }
 
 export interface ServiceCategory {
@@ -13,8 +12,7 @@ export interface ServiceCategory {
   title: string;
   shortTitle: string;
   tagline: string;
-  startingPrice?: string;
-  priceNote: string;
+  consultationNote: string;
   photo: StockPhoto;
   description: string;
   items: ServiceItem[];
@@ -30,8 +28,8 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Hair Studio & Remy Extensions",
     shortTitle: "Hair",
     tagline: "Length, movement, and restorative care tailored to your texture.",
-    startingPrice: "From ₹249 per strand",
-    priceNote: "Indicative starting price for hair extensions; final price after consultation.",
+    consultationNote:
+      "Consultation-led matching for shade, length, and personalised treatment planning.",
     photo: stockPhotos.hair,
     description:
       "From precision cuts and custom colour to Nanoplasty, Keratin, Botox hair treatment, hair spa, and Remy human hair extensions blended to match your natural tone and density.",
@@ -40,7 +38,6 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Remy Human Hair Extensions",
         summary:
           "Seamless length and natural volume using Remy human hair matched during consultation.",
-        indicativePrice: "From ₹249 per strand",
       },
       {
         name: "Hair Patch",
@@ -90,7 +87,7 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     consultationSteps: [
       "Assess natural hair density, porosity, and shade undertone",
-      "Confirm treatment scope or exact strand count and indicative pricing",
+      "Confirm treatment scope, shade match, and strand or session plan",
       "Precision application, blending, and aftercare styling guidance",
     ],
   },
@@ -101,8 +98,8 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Eyelash Extensions & Lash Lift",
     shortTitle: "Eyelashes",
     tagline: "Featherlight curl and custom fullness mapped to your eye shape.",
-    startingPrice: "Classic from ₹2,499",
-    priceNote: "Indicative starting price; final price after consultation.",
+    consultationNote:
+      "Consultation-led eye contour mapping, curl selection, and custom lash isolation.",
     photo: stockPhotos.eyelashes,
     description:
       "Lightweight lash artistry ranging from subtle everyday Classic sets to Hybrid, Volume, 3D/5D extensions, and gentle natural lash lifts.",
@@ -111,7 +108,6 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Classic Eyelash Extensions",
         summary:
           "One-to-one lash placement for clean definition and effortless everyday polish.",
-        indicativePrice: "From ₹2,499",
       },
       {
         name: "Volume Eyelash Extensions",
@@ -152,8 +148,8 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Nail Extensions & Artistry",
     shortTitle: "Nails",
     tagline: "Glossy precision, balanced structure, and bespoke nail art.",
-    startingPrice: "Gel polish from ₹799",
-    priceNote: "Indicative starting price; final price after consultation.",
+    consultationNote:
+      "Consultation-led nail prep, sculpted shaping, and undertone-matched colour selection.",
     photo: stockPhotos.nails,
     description:
       "Detailed cuticle care, sculpted extensions, flexible gel extensions, high-shine gel polish, and custom nail art created around your hands and personal style.",
@@ -162,7 +158,6 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Gel Polish",
         summary:
           "Chip-resistant, mirror-gloss colour cured for smooth, lasting wear.",
-        indicativePrice: "From ₹799",
       },
       {
         name: "Extensions",
@@ -187,7 +182,7 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     consultationSteps: [
       "Review natural nail condition and preferred shape and length",
-      "Select gel shade or custom nail art design and confirm pricing",
+      "Select gel shade or custom nail art design tailored to your hands",
       "Precision prep, sculpting, curing, and cuticle nourishment",
     ],
   },
@@ -198,7 +193,8 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Permanent Makeup",
     shortTitle: "Permanent Makeup",
     tagline: "Soft, natural-looking enhancement designed around your features.",
-    priceNote: "Pricing and suitability confirmed after an in-studio consultation.",
+    consultationNote:
+      "Suitability, facial proportion mapping, and pigment matching confirmed in studio.",
     photo: stockPhotos.lipArtistry,
     description:
       "Precision semi-permanent cosmetic artistry tailored to complement your natural bone structure, undertone, and everyday aesthetic.",
@@ -227,8 +223,8 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Korean Colour Analysis",
     shortTitle: "Korean Colour Analysis",
     tagline: "Discover the seasonal shades that naturally illuminate your complexion.",
-    startingPrice: "₹1,999",
-    priceNote: "Indicative price; final scope confirmed during consultation.",
+    consultationNote:
+      "Personalised seasonal palette mapping confirmed during your studio session.",
     photo: stockPhotos.colourAnalysis,
     description:
       "A structured Korean seasonal palette consultation evaluating undertone, contrast, hair colour, and flattering makeup hues so every beauty choice harmonizes effortlessly.",
@@ -237,7 +233,6 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Korean Colour Analysis Consultation",
         summary:
           "Personal seasonal palette discovery to guide your hair colour, nail shades, makeup, and styling.",
-        indicativePrice: "₹1,999",
       },
     ],
     highlights: [
@@ -286,16 +281,16 @@ export const additionalTreatments: AdditionalTreatmentGroup = {
 };
 
 export const bookingServiceOptions: string[] = [
-  "Hair — Remy Human Hair Extensions (from ₹249/strand)",
+  "Hair — Remy Human Hair Extensions",
   "Hair — Hair Patch Consultation",
   "Hair — Cut & Styling / Colour",
   "Hair — Nanoplasty / Keratin / Botox / Hair Spa",
-  "Eyelashes — Classic Extensions (from ₹2,499)",
+  "Eyelashes — Classic Extensions",
   "Eyelashes — Volume / Hybrid / 3D-5D / Lash Lift",
-  "Nails — Gel Polish (from ₹799)",
+  "Nails — Gel Polish",
   "Nails — Extensions / Gel Extensions / Nail Art",
   "Permanent Makeup",
-  "Korean Colour Analysis (₹1,999)",
+  "Korean Colour Analysis",
   "Other — Facials / Korean Glass Skin / Massage & Body Treatment",
   "General Studio Consultation",
 ];

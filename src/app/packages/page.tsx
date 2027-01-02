@@ -5,9 +5,9 @@ import { homeSectionsData } from "@/data/home";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Packages & Indicative Pricing",
+  title: "Packages & Consultations",
   description:
-    "View indicative starting prices and consultation-tailored service combinations at HEN Salon Bangalore.",
+    "Explore consultation-tailored studio service combinations for hair extensions, eyelashes, nails, permanent makeup, and Korean colour analysis at HEN Salon Bangalore.",
 };
 
 export default function PackagesPage() {
@@ -16,25 +16,25 @@ export default function PackagesPage() {
       <section className="bg-mauve py-16 text-ivory sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ivory">
-            Packages & Indicative Pricing
+            Packages & Studio Care
           </p>
           <h1 className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.01em] text-ivory">
             Curated Studio Combinations
           </h1>
           <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-ivory">
-            {siteConfig.pricingDisclaimer}
+            {siteConfig.consultationNote}
           </p>
         </div>
       </section>
 
-      {/* Indicative Price Reference — Ivory */}
+      {/* Signature Treatments Reference — Ivory */}
       <section className="bg-ivory py-16 text-plum sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-medium leading-[1.15] text-plum">
-            Indicative Starting Rates
+            Signature Studio Services
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {homeSectionsData.indicativePricing.map((item) => (
+            {homeSectionsData.featuredTreatments.map((item) => (
               <Link
                 key={item.service}
                 href={item.href}
@@ -47,8 +47,8 @@ export default function PackagesPage() {
                   <h3 className="mt-2 font-display text-xl font-medium text-plum">
                     {item.service}
                   </h3>
-                  <p className="hen-price mt-3 text-2xl text-mauve">
-                    {item.price}
+                  <p className="mt-2 text-sm font-semibold text-mauve">
+                    {item.highlight}
                   </p>
                 </div>
                 <p className="mt-4 border-t border-gold/65 pt-3 text-sm text-plum">
@@ -69,7 +69,7 @@ export default function PackagesPage() {
             </h2>
             <p className="mt-2 text-base text-plum">
               Because hair length, strand count, lash fullness, and skin needs
-              vary for every guest, package quotes are finalised during your
+              vary for every guest, bespoke service plans are tailored during your
               studio consultation.
             </p>
           </div>

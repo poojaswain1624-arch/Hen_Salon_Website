@@ -40,9 +40,19 @@ const TIME_SLOTS = [
 ];
 
 const STEPS = [
-  { id: 1, shortTitle: "Service", label: "01 · Service" },
-  { id: 2, shortTitle: "Branch, Date & Time", label: "02 · Branch, Date & Time" },
-  { id: 3, shortTitle: "Name & Phone", label: "03 · Name & Phone" },
+  { id: 1, shortTitle: "Service", mobileTitle: "Service", label: "01 · Service" },
+  {
+    id: 2,
+    shortTitle: "Branch, Date & Time",
+    mobileTitle: "Date & Studio",
+    label: "02 · Branch, Date & Time",
+  },
+  {
+    id: 3,
+    shortTitle: "Name & Phone",
+    mobileTitle: "Details",
+    label: "03 · Name & Phone",
+  },
 ] as const;
 
 function getTodayDateString() {
@@ -250,8 +260,7 @@ export function BookingForm({
             Request an Appointment
           </h3>
           <p className="mt-1 text-[13px] text-plum">
-            Open {siteConfig.hours} · Final pricing confirmed after studio
-            consultation
+            Open {siteConfig.hours} · Personalised consultation included with every visit
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -312,7 +321,8 @@ export function BookingForm({
                 ) : (
                   <span>0{s.id}</span>
                 )}
-                <span className="truncate">{s.shortTitle}</span>
+                <span className="sm:hidden">{s.mobileTitle}</span>
+                <span className="hidden truncate sm:inline">{s.shortTitle}</span>
               </button>
             );
           })}

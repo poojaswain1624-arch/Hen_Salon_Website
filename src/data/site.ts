@@ -29,8 +29,8 @@ export const siteConfig = {
       url: "https://www.youtube.com/@HENHairEyeNail",
     },
   },
-  pricingDisclaimer:
-    "All prices listed are indicative starting prices. Final pricing is confirmed after an in-studio consultation.",
+  consultationNote:
+    "Every service begins with a personal in-studio consultation tailored to your hair, lashes, nails, and skin tone.",
   navigation: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },

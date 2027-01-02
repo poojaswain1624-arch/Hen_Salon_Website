@@ -7,14 +7,14 @@ const category = serviceCategories.find((c) => c.slug === "eyelashes")!;
 export const metadata: Metadata = {
   title: "Eyelash Extensions & Lash Lift",
   description:
-    "Classic eyelash extensions from ₹2,499, Volume, Hybrid, 3D/5D extensions, and natural lash lift at HEN Salon Bangalore.",
+    "Classic, Volume, Hybrid, and 3D/5D eyelash extensions alongside natural lash lifts at HEN Salon Bangalore.",
 };
 
 export default function EyelashesServicePage() {
   return (
     <ServiceDetailTemplate
       category={category}
-      bookValue="Eyelashes — Classic Extensions (from ₹2,499)"
+      bookValue="Eyelashes — Classic Extensions"
     />
   );
 }

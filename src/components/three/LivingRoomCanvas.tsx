@@ -30,7 +30,7 @@ const ROOM_VERTEX_SHADER = /* glsl */ `
     } else {
       s.x = planeAsp / texAsp;
     }
-    s *= 0.935;
+    s *= 0.99;
     vec2 outUv = (uv - 0.5) * s + 0.5;
     outUv.x += shiftX;
     return clamp(outUv, 0.002, 0.998);
@@ -85,33 +85,42 @@ const ROOM_FRAGMENT_SHADER = /* glsl */ `
     } else {
       s.x = planeAsp / texAsp;
     }
-    s *= 0.935;
+    s *= 0.99;
     vec2 outUv = (uv - 0.5) * s + 0.5;
     outUv.x += shiftX;
     return clamp(outUv, 0.002, 0.998);
   }
 
+  vec3 sampleCrisp(sampler2D tex, vec2 uv) {
+    vec3 center = texture2D(tex, uv).rgb;
+    vec2 e = vec2(1.0 / 2688.0, 1.0 / 1512.0);
+    vec3 blur = 0.25 * (
+      texture2D(tex, uv + vec2(e.x, 0.0)).rgb +
+      texture2D(tex, uv - vec2(e.x, 0.0)).rgb +
+      texture2D(tex, uv + vec2(0.0, e.y)).rgb +
+      texture2D(tex, uv - vec2(0.0, e.y)).rgb
+    );
+    return clamp(center + (center - blur) * 0.24, 0.0, 1.0);
+  }
+
   void main() {
-    // Slow-motion ambient room drift
-    float kbZoom = 1.02 + 0.022 * sin(uTime * 0.22);
-    vec2 kbPan = vec2(sin(uTime * 0.14) * 0.007, cos(uTime * 0.12) * 0.005);
+    // Slow-motion ambient room drift with minimal magnification to preserve HD sharpness
+    float kbZoom = 1.005 + 0.008 * sin(uTime * 0.22);
+    vec2 kbPan = vec2(sin(uTime * 0.14) * 0.004, cos(uTime * 0.12) * 0.003);
     vec2 driftedUv = (vUv - 0.5) / kbZoom + 0.5 + kbPan;
 
     // Continuous scroll-scrubbed slow-motion depth zoom between adjacent frames
     float eased = uMix * uMix * (3.0 - 2.0 * uMix);
-    float outZoom = 1.0 + eased * 0.10;
-    float inZoom = 1.0 - (1.0 - eased) * 0.04;
-    vec2 parallax = uPointer * 0.016;
+    float outZoom = 1.0 + eased * 0.035;
+    float inZoom = 1.0 - (1.0 - eased) * 0.015;
+    vec2 parallax = uPointer * 0.010;
 
     vec2 uvA = coverUv((driftedUv - 0.5) / outZoom + 0.5 - parallax, uPlaneAspect, uTexAspectA, uShiftX);
     vec2 uvB = coverUv((driftedUv - 0.5) / inZoom + 0.5 - parallax, uPlaneAspect, uTexAspectB, uShiftX);
 
-    vec3 colA = texture2D(uTexA, uvA).rgb;
-    vec3 colB = texture2D(uTexB, uvB).rgb;
+    vec3 colA = sampleCrisp(uTexA, uvA);
+    vec3 colB = sampleCrisp(uTexB, uvB);
     vec3 color = mix(colA, colB, eased);
-
-    float beam = smoothstep(0.45, 0.98, vSunbeam) * 0.045;
-    color += vec3(0.95, 0.85, 0.70) * beam;
 
     gl_FragColor = vec4(color, uReady);
   }
@@ -122,13 +131,15 @@ function LivingRoomScrollPlane({
   targetFrameRef,
   pointerRef,
   isMobile,
+  onReady,
 }: {
   allImages: string[];
   targetFrameRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<PointerRef>;
   isMobile: boolean;
+  onReady?: () => void;
 }) {
-  const { viewport } = useThree();
+  const { viewport, gl } = useThree();
   const meshRef = useRef<THREE.Mesh>(null);
   const matRef = useRef<THREE.ShaderMaterial>(null);
 
@@ -136,6 +147,7 @@ function LivingRoomScrollPlane({
   const aspectsRef = useRef<number[]>([]);
   const smoothFrameRef = useRef<number>(0);
   const smoothPointer = useRef(new THREE.Vector2(0, 0));
+  const readyNotifiedRef = useRef(false);
 
   const fallbackTexture = useMemo(() => {
     const data = new Uint8Array([255, 250, 247, 255]);
@@ -174,10 +186,13 @@ function LivingRoomScrollPlane({
           return;
         }
         tex.colorSpace = THREE.SRGBColorSpace;
-        tex.minFilter = THREE.LinearFilter;
+        tex.generateMipmaps = true;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
+        tex.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
         tex.wrapS = THREE.ClampToEdgeWrapping;
         tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.needsUpdate = true;
         texturesRef.current[i] = tex;
         loaded.push(tex);
 
@@ -193,6 +208,10 @@ function LivingRoomScrollPlane({
           mat.uniforms.uTexAspectA.value = aspectsRef.current[0];
           mat.uniforms.uTexAspectB.value = aspectsRef.current[0];
           mat.uniforms.uReady.value = 1;
+          if (!readyNotifiedRef.current) {
+            readyNotifiedRef.current = true;
+            onReady?.();
+          }
         }
       });
     });
@@ -201,7 +220,7 @@ function LivingRoomScrollPlane({
       cancelled = true;
       loaded.forEach((t) => t.dispose());
     };
-  }, [allImages]);
+  }, [allImages, gl, onReady]);
 
   useEffect(() => {
     return () => {
@@ -284,7 +303,7 @@ function LivingRoomScrollPlane({
   return (
     <mesh
       ref={meshRef}
-      scale={[viewport.width * 1.05, viewport.height * 1.05, 1]}
+      scale={[viewport.width * 1.045, viewport.height * 1.045, 1]}
     >
       <planeGeometry args={[1, 1, segX, segY]} />
       <shaderMaterial
@@ -304,17 +323,19 @@ export default function LivingRoomCanvas({
   targetFrameRef,
   pointerRef,
   isMobile,
+  onReady,
 }: {
   allImages: string[];
   targetFrameRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<PointerRef>;
   isMobile: boolean;
+  onReady?: () => void;
 }) {
   return (
     <Canvas
-      dpr={isMobile ? [1, 1.35] : [1, 1.75]}
+      dpr={[1, 2.25]}
       camera={{ position: [0, 0, 4.8], fov: 42 }}
-      gl={{ alpha: true, antialias: !isMobile, powerPreference: "high-performance" }}
+      gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       className="h-full w-full pointer-events-none"
     >
       <LivingRoomScrollPlane
@@ -322,6 +343,7 @@ export default function LivingRoomCanvas({
         targetFrameRef={targetFrameRef}
         pointerRef={pointerRef}
         isMobile={isMobile}
+        onReady={onReady}
       />
     </Canvas>
   );

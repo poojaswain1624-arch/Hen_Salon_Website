@@ -24,7 +24,7 @@ export default function BookPage() {
           </h1>
           <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-ivory">
             Choose your preferred branch, service, date, and time.{" "}
-            {siteConfig.pricingDisclaimer}
+            {siteConfig.consultationNote}
           </p>
         </div>
       </section>
